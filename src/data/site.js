@@ -159,7 +159,7 @@ export const obras = [
   o('hospital-las-higueras', 'Hospital Las Higueras', 'premo', 'Talcahuano', 'Región del Biobío', '2020', '2025/05/hospital-las-higueras-1-1-360x230.jpg'),
   o('campus-unab-bellavista', 'Campus Creativo UNAB Bellavista', 'sip', 'Recoleta', 'Región Metropolitana', '', '2025/05/dryconing-campus-20-360x230.jpg'),
   o('pdi-laboratorio', 'PDI Laboratorio de Criminalística', 'premo', 'Pudahuel', 'Región Metropolitana', '2021', '2025/05/pdi-1-360x230.jpg'),
-  o('casa-lago-colico', 'Casa Lago Colico', 'sip', 'Lago Colico', 'Región de La Araucanía', '', '2021/04/2-Casa-Lago-Colico-CWA-360x230.jpg'),
+  o('casa-lago-colico', 'Casa Lago Collico', 'sip', 'Lago Collico', 'Región de La Araucanía', '', '2021/04/2-Casa-Lago-Colico-CWA-360x230.jpg'),
   o('edificio-consistorial-santo-domingo', 'Edificio Consistorial de Santo Domingo', 'premo', 'Santo Domingo', 'Región de Valparaíso', '2021–2022', '2025/06/Edificio-Consistorial-360x230.jpg'),
   o('instalacion-de-faena', 'Instalación de faena', 'sip', 'Varias comunas', 'Región Metropolitana', '', '2025/06/dryconing-faena-ferrovial-smart-panel-360x230.jpg'),
   o('ohla', 'Oficinas OHLA', 'premo', 'Las Condes', 'Región Metropolitana', '2019', '2025/06/IMG_20190622_170427-scaled-360x230.jpg'),
@@ -234,7 +234,7 @@ export const preguntasSip = [
   ['¿Qué es un panel SIP?', 'Es un panel estructural de dos placas OSB con núcleo de poliestireno expandido (EPS). Se usa para muros, cielos y pisos, y se monta en seco.'],
   ['¿Los paneles SIP están certificados?', 'Sí. El sistema está certificado por IDIEM, inscrito en MINVU y SERVIU para obra pública y privada, y tiene certificación térmica MINVU por zona climática.'],
   ['¿Qué resistencia al fuego tienen?', 'F-15 en cielos, F-30 en muros aislados y F-60 en muros adosados.'],
-  ['¿Qué se puede construir con paneles SIP?', 'Viviendas, oficinas, edificios educacionales e instalaciones de faena. Algunas obras nuestras son Casa Lago Colico, Casa Zapallar y el Campus Creativo UNAB Bellavista.'],
+  ['¿Qué se puede construir con paneles SIP?', 'Viviendas, oficinas, edificios educacionales e instalaciones de faena. Algunas obras nuestras son Casa Lago Collico, Casa Zapallar y el Campus Creativo UNAB Bellavista.'],
   ['¿Qué complementos suministran?', 'Vigas I-Joist, tableros de piso, paneles con terminación exterior, membranas de vapor y tratamiento antitermitas y antihongos.'],
 ];
 
@@ -302,7 +302,7 @@ export const fotosSip = [
   ['/img/sip/sip-estructura.jpg', 'Muros y entrepiso de paneles SIP levantados en obra'],
   ['/img/sip/campus-montaje.jpg', 'Montaje de paneles SIP de techumbre, Campus Creativo UNAB Bellavista'],
   ['/img/sip/vivienda-sip.jpg', 'Vivienda de paneles SIP en terminaciones'],
-  ['/img/sip/casa-lago-colico.jpg', 'Casa Lago Colico, construida con paneles SIP'],
+  ['/img/sip/casa-lago-colico.jpg', 'Casa Lago Collico, construida con paneles SIP'],
   ['/img/sip/casa-lathrop.jpg', 'Casa Lathrop, Aguas Claras, Zapallar'],
   ['/img/sip/casa-zapallar.jpg', 'Casa Zapallar, construida con paneles SIP'],
   ['/img/sip/faena.jpg', 'Instalación de faena con paneles SIP'],
