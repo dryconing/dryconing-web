@@ -24,7 +24,7 @@ const ini = (n) => n.split(' ').slice(0, 2).map((p) => p[0]).join('');
     <div class="wrap">
       <div class="sh"><div><p class="eyebrow">Equipo</p><h2 class="h2">Las personas detrás.</h2></div></div>
       <div class="team">
-        {equipo.map(([n, c, p]) => <div><i aria-hidden="true">{ini(n)}</i><p style="margin:0"><strong>{n}</strong><span>{c} · {p}</span></p></div>)}
+        {equipo.map(([n, c, p]) => <div><i aria-hidden="true">{ini(n)}</i><p style="margin:0"><strong>{n}</strong><span>{p ? `${c} · ${p}` : c}</span></p></div>)}
       </div>
     </div>
   </section>

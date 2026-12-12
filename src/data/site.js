@@ -262,7 +262,12 @@ export const equipo = [
   ['Jaime Catril', 'Estudio de propuestas', 'Constructor'],
   ['Cristhofer Zuleta', 'Estudio de propuestas', 'Arquitecto'],
   ['Carlos Plata', 'Profesional de obra', 'Constructor'],
-  // PENDIENTE: sumar al área comercial (Subgerencia de Ventas) si corresponde.
+  ['Victorio Ortega', 'Subgerente de Ventas', ''],
+  // PENDIENTE: cargos por confirmar con Victorio.
+  ['Aaron Contretas', 'Cargo por confirmar', ''],
+  ['Batian Baeza', 'Cargo por confirmar', ''],
+  ['Nicolas Pino Bravo', 'Cargo por confirmar', ''],
+  ['Paula Videla', 'Cargo por confirmar', ''],
 ];
 
 export const pasos = [
