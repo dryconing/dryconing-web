@@ -475,3 +475,6 @@ p{margin:0 0 1em}
 .map-card .more{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-family:var(--fd);font-weight:600;font-size:var(--t-sm);text-decoration:none;color:inherit;align-self:flex-start}
 .map-card .more:hover{color:var(--y)}
 .map-card .more svg,.go-card .more svg{width:18px;height:18px;flex:none}
+/* Pie: logo centrado sobre la frase de marca */
+.ft .brand{display:flex;flex-direction:column;width:max-content;max-width:100%}
+.ft .brand .logo-box{align-self:center}
