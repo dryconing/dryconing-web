@@ -1,4 +1,5 @@
 ---
+import { pic } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ObraCard from '../components/ObraCard.astro';
@@ -12,9 +13,9 @@ const iconos = ['key', 'bolt', 'ruler', 'truck'];
 const [p, s, m] = lineasInfo;
 // Portada en 3 vistas, en el orden que pidió Victorio: Primacy, SIP, containers
 const portadas = [
-  { id: 'premo', tab: 'Tabiques', para: p.para, eyebrow: 'Tabiques', lineas: ['Construcción', 'en seco,', 'sin esperar.'],
-    texto: 'Tabiques vidriados y opacos, con hasta 50 dB de aislación acústica.',
-    boton: 'Ver tabiques', href: p.href, img: p.img, pos: 'center 35%' },
+  { id: 'premo', tab: 'Tabiques desmontables', para: p.para, eyebrow: 'Tabiques desmontables', lineas: ['Construcción', 'en seco,', 'sin esperar.'],
+    texto: 'Tabiques desmontables vidriados y opacos, con hasta 50 dB de aislación acústica.',
+    boton: 'Ver tabiques desmontables', href: p.href, img: p.img, pos: 'center 35%' },
   { id: 'sip', tab: 'Paneles SIP', para: s.para, eyebrow: 'Paneles SIP certificados', lineas: ['Muros, cielos', 'y pisos en', 'paneles SIP.'],
     texto: 'Casas, colegios y oficinas con paneles SIP certificados por IDIEM.',
     boton: 'Ver paneles SIP', href: s.href, img: s.img },
@@ -40,7 +41,7 @@ const portadas = [
               <a class="btn btn-ghost" href={wa} target="_blank" rel="noopener"><Icon n="wa" />Cotizar</a>
             </div>
           </div>
-          <a class="pic" href={v.href} tabindex="-1" aria-hidden="true"><img src={v.img} alt="" style={v.pos ? `object-position:${v.pos}` : undefined} fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} /></a>
+          <a class="pic" href={v.href} tabindex="-1" aria-hidden="true"><img {...pic(v.img)} alt="" style={v.pos ? `object-position:${v.pos}` : undefined} fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} /></a>
         </div>
       ))}
       </div>

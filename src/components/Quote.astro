@@ -3,8 +3,8 @@
 // WhatsApp queda como alternativa.
 import Icon from './Icon.astro';
 import { empresa } from '../data/site.js';
-const { titulo = 'Cotiza tu proyecto', solucion = 'Aún no lo sé', ejemplo = 'Ej.: 2 oficinas modulares en Quilicura, o 300 m² de tabiques en Las Condes.' } = Astro.props;
-const opciones = ['Módulos tipo contenedor', 'Paneles SIP', 'Tabiques', 'Aún no lo sé'];
+const { titulo = 'Cotiza tu proyecto', solucion = 'Aún no lo sé', ejemplo = 'Ej.: 2 oficinas modulares en Quilicura, o 300 m² de tabiques desmontables en Las Condes.' } = Astro.props;
+const opciones = ['Módulos tipo contenedor', 'Paneles SIP', 'Tabiques desmontables', 'Aún no lo sé'];
 ---
 <section class="band ink grid-bg" id="cotizar">
   <div class="wrap quote">
@@ -41,7 +41,7 @@ const opciones = ['Módulos tipo contenedor', 'Paneles SIP', 'Tabiques', 'Aún n
     {
       const f = document.getElementById('qf');
       const q = new URLSearchParams(location.search).get('linea');
-      const map = { sip: 'Paneles SIP', premo: 'Tabiques', modulos: 'Módulos tipo contenedor' };
+      const map = { sip: 'Paneles SIP', premo: 'Tabiques desmontables', modulos: 'Módulos tipo contenedor' };
       if (q && map[q]) document.getElementById('qsol').value = map[q];
       // Si la visita vino de una campaña (UTM o gclid), se agrega al mensaje para saber qué anuncio trajo el contacto.
       const origenTxt = () => { try { const o = JSON.parse(sessionStorage.getItem('dc_origen') || '{}'); if (!Object.keys(o).length) return ''; return 'Origen: ' + [o.utm_source || (o.gclid ? 'google ads' : ''), o.utm_campaign, o.utm_term].filter(Boolean).join(' / '); } catch (e) { return ''; } };

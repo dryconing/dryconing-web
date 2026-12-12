@@ -59,7 +59,7 @@ const wa = `https://wa.me/${empresa.whatsappHref}`;
   <header class="hd">
     <div class="wrap">
       <div class="bar">
-        <a class="logo" href="/" aria-label="Dryconing, inicio"><img src="/img/logo-dryconing.png" alt="Dryconing" width="99" height="34" /></a>
+        <a class="logo" href="/" aria-label="Dryconing, inicio"><img src="/img/logo-dryconing.webp" alt="Dryconing" width="99" height="34" /></a>
         <nav class="nav" id="nav" aria-label="Principal">
           {nav.map((n) => <a href={n.href} aria-current={!n.href.includes('#') && path_.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
           <a class="mob" href={wa} target="_blank" rel="noopener">WhatsApp {empresa.whatsapp}</a>
@@ -76,8 +76,8 @@ const wa = `https://wa.me/${empresa.whatsappHref}`;
     <div class="wrap">
       <div class="cols">
         <div class="brand">
-          <a class="logo-box" href="/"><img src="/img/logo-dryconing.png" alt="Dryconing" width="140" height="48" /></a>
-          <p class="pitch">Tabiques, paneles SIP y módulos. Construcción en seco desde {empresa.desde}.</p>
+          <a class="logo-box" href="/"><img src="/img/logo-dryconing.webp" alt="Dryconing" width="140" height="48" loading="lazy" decoding="async" /></a>
+          <p class="pitch">Tabiques desmontables, paneles SIP y módulos. Construcción en seco desde {empresa.desde}.</p>
         </div>
         <div>
           <h4>Soluciones</h4>

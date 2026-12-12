@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "assets": "node scripts/fetch-assets.mjs",
+    "img": "node scripts/optimize-images.mjs",
     "build:demo": "PREVIEW=1 astro build && node scripts/preview-relative.mjs",
     "build:gh": "astro build && node scripts/gh-pages.mjs"
   },

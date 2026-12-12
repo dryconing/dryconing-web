@@ -1,4 +1,5 @@
 ---
+import { pic } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Quote from '../components/Quote.astro';
@@ -12,11 +13,11 @@ const ini = (n) => n.split(' ').slice(0, 2).map((p) => p[0]).join('');
         <p class="crumb"><a href="/">Inicio</a> / Acerca de nosotros</p>
         <p class="eyebrow">Desde {empresa.desde}</p>
         <h1><span class="ln">Empresa de</span><span class="ln">construcción</span><span class="ln y">en seco.</span></h1>
-        <p class="lead">Partimos con tabiques Premo y sumamos paneles SIP y módulos: obras más limpias y con menos desperdicio.</p>
+        <p class="lead">Partimos con tabiques desmontables Premo y sumamos paneles SIP y módulos: obras más limpias y con menos desperdicio.</p>
         <div class="row"><a class="btn btn-y" href="/obras/">Ver obras <span class="arr"><Icon n="arrow" /></span></a></div>
       </div>
       <div class="framed">
-        <img src="/img/sip/faena.jpg" alt="Instalación de faena construida por Dryconing" fetchpriority="high" />
+        <img {...pic('/img/sip/faena.jpg')} alt="Instalación de faena construida por Dryconing" fetchpriority="high" />
       </div>
     </div>
   </section>

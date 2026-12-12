@@ -1,4 +1,5 @@
 ---
+import { pic } from '../lib/img.js';
 // Las tres líneas, siempre en el mismo orden. En las páginas de línea se usa `actual` para mostrar solo las otras dos.
 import Icon from './Icon.astro';
 import { lineasInfo } from '../data/site.js';
@@ -20,7 +21,7 @@ const items = lineasInfo.filter((l) => l.id !== actual);
             <h3>{l.nombre}</h3>
             <ul>{l.puntos.map((p) => <li>{p}</li>)}</ul>
           </div>
-          <div class="img"><img src={l.img} alt={l.nombre} loading="lazy" /></div>
+          <div class="img"><img {...pic(l.img)} alt={l.nombre} loading="lazy" decoding="async" /></div>
           <span class="go" aria-hidden="true"><Icon n="arrow" /></span>
         </a>
       ))}

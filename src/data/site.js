@@ -25,9 +25,9 @@ export const empresa = {
   gtm: '', // PENDIENTE: ID de Google Tag Manager (GTM-XXXX) para medir campañas SEM y conversiones
 };
 
-// Orden fijo de las tres líneas en todo el sitio: 01 Tabiques, 02 Paneles SIP, 03 Módulos.
+// Orden fijo de las tres líneas en todo el sitio: 01 Tabiques desmontables, 02 Paneles SIP, 03 Módulos.
 export const nav = [
-  { href: '/tabiques-premo/', label: 'Tabiques' },
+  { href: '/tabiques-premo/', label: 'Tabiques desmontables' },
   { href: '/paneles-sip/', label: 'Paneles SIP' },
   { href: '/modulos-tipo-contenedor/', label: 'Módulos' },
   { href: '/obras/', label: 'Obras' },
@@ -37,7 +37,7 @@ export const nav = [
 // Para SEM: cada línea tiene su página de aterrizaje y su valor en ?linea= (rellena el formulario).
 export const lineasInfo = [
   {
-    id: 'premo', num: '01', nombre: 'Tabiques', corto: 'Tabiques',
+    id: 'premo', num: '01', nombre: 'Tabiques desmontables', corto: 'Tabiques desmontables',
     href: '/tabiques-premo/', img: '/img/primacy/santo-domingo-2.jpg',
     para: 'Para oficinas, salud y edificios públicos',
     resumen: 'Tabiques desmontables vidriados y opacos de 113 mm, con perfiles ocultos y hasta 50 dB (Rw) de aislación acústica. Suministro e instalación.',
@@ -70,8 +70,8 @@ export const porque = [
 // SEO: textos de cada página (título ≤ 60 caracteres, descripción ≤ 155).
 export const seo = {
   inicio: {
-    title: 'Dryconing | Construcción en seco: módulos, SIP y tabiques',
-    description: 'Módulos tipo contenedor, paneles SIP y tabiques en Santiago y regiones. Fabricamos e instalamos. Cotiza por WhatsApp.',
+    title: 'Dryconing | Construcción en seco: módulos, SIP y tabiques desmontables',
+    description: 'Módulos tipo contenedor, paneles SIP y tabiques desmontables en Santiago y regiones. Fabricamos e instalamos. Cotiza por WhatsApp.',
   },
   modulos: {
     title: 'Módulos tipo contenedor a medida en Santiago',
@@ -82,7 +82,7 @@ export const seo = {
     description: 'Construcción con paneles SIP (OSB + EPS) certificados por IDIEM, inscritos en MINVU y SERVIU. Casas, colegios y faenas. Resistencia al fuego F-15 a F-60.',
   },
   premo: {
-    title: 'Tabiques vidriados y opacos para oficinas',
+    title: 'Tabiques desmontables vidriados y opacos para oficinas',
     description: 'Tabiques desmontables de vidrio y opacos para oficinas: 113 mm, perfiles ocultos y hasta 50 dB (Rw). Suministro e instalación en Santiago y regiones.',
   },
   obras: {
@@ -91,11 +91,11 @@ export const seo = {
   },
   nosotros: {
     title: 'Empresa de construcción en seco desde 2010',
-    description: 'Dryconing construye en seco desde 2010: módulos tipo contenedor, paneles SIP y tabiques. Oficina en Providencia y fábrica en La Pintana, Santiago.',
+    description: 'Dryconing construye en seco desde 2010: módulos tipo contenedor, paneles SIP y tabiques desmontables. Oficina en Providencia y fábrica en La Pintana, Santiago.',
   },
   contacto: {
     title: 'Contacto y cotización',
-    description: 'Cotiza módulos tipo contenedor, paneles SIP o tabiques. WhatsApp +56 9 4028 5652, oficina +56 2 2205 0348, ventas@dryconing.cl.',
+    description: 'Cotiza módulos tipo contenedor, paneles SIP o tabiques desmontables. WhatsApp +56 9 4028 5652, oficina +56 2 2205 0348, ventas@dryconing.cl.',
   },
 };
 
@@ -103,10 +103,10 @@ export const seo = {
 // Fuentes: dryconing.cl/tabiques-premo y ficha PRIMACY de Premosa en ArchiExpo, leídas el 12 dic 2026.
 export const primacy = {
   id: 'primacy',
-  nombre: 'Tabiques',
+  nombre: 'Tabiques desmontables',
   resumen: 'Tabique desmontable para oficinas con perfiles, soleras y zócalos ocultos. Paños de vidrio limpios, sin marcos a la vista, y buena aislación acústica entre recintos.',
   datos: [
-    ['Sistema', 'Tabiques Premo, línea Primacy 113'],
+    ['Sistema', 'Tabiques desmontables Premo, línea Primacy 113'],
     ['Espesor', '113 mm (también en 90 mm)'],
     ['Aislación acústica', 'hasta 50 dB (Rw) en panel ciego'],
     ['Aislante', 'lana de roca de 70 mm'],
@@ -173,11 +173,11 @@ export const obras = [
   o('casa-brisas-santo-domingo', 'Casa Brisas de Santo Domingo', 'sip', 'Brisas de Santo Domingo', 'Región de Valparaíso', '', '2020/05/dryconing-brisas-05-360x230.jpg'),
 ];
 
-export const lineas = { premo: 'Tabiques', sip: 'Paneles SIP' };
+export const lineas = { premo: 'Tabiques desmontables', sip: 'Paneles SIP' };
 
 // Módulos tipo contenedor: textos y fotos del diseño que envió Victorio (PDF, 12 dic 2026).
 export const modulos = {
-  intro: 'No reciclamos contenedores marítimos. Cada módulo se fabrica desde cero en nuestro taller, con estructura de acero y paneles aislados, y conserva el diseño industrial del contenedor: marco de color, esquineros y puertas de doble hoja.',
+  intro: 'No reciclamos contenedores marítimos. Cada módulo se fabrica desde cero en nuestro taller, con estructura de acero y paneles aislantes que lo hacen una unidad habitable, y conserva el diseño industrial del contenedor: marco de color, esquineros y puertas de doble hoja.',
   puntos: [
     'Medidas y distribución a pedido.',
     'Entrega terminada: electricidad, iluminación LED, ventanas con persiana y reja, y aire acondicionado.',
@@ -223,7 +223,7 @@ export const modulos = {
 
 // Las respuestas usan solo lo que dicen el diseño (PDF) y dryconing.cl.
 export const preguntasModulos = [
-  ['¿Es un contenedor marítimo reciclado?', 'No. Cada módulo se fabrica nuevo en nuestro taller de La Pintana, con estructura de acero y paneles aislados. Tiene la estética de un contenedor, sin óxido ni abolladuras.'],
+  ['¿Es un contenedor marítimo reciclado?', 'No. Cada módulo se fabrica nuevo en nuestro taller de La Pintana, con estructura de acero y paneles aislantes, lo que garantiza una unidad habitable. Tiene la estética de un contenedor, sin óxido ni abolladuras.'],
   ['¿Qué incluye un módulo terminado?', 'Se entrega con electricidad, iluminación LED, ventanas con persiana y reja, y aire acondicionado.'],
   ['¿Puedo pedir otra medida o distribución?', 'Sí. Las medidas y la distribución se definen a pedido, según el uso que le vas a dar.'],
   ['¿Cómo se traslada e instala?', 'Lo llevamos en camión pluma hasta tu terreno, lo nivelamos, lo conectamos y te lo entregamos listo para usar.'],
@@ -239,19 +239,19 @@ export const preguntasSip = [
 ];
 
 export const preguntasPrimacy = [
-  ['¿Qué tabique instalan?', 'Es un tabique desmontable para oficinas, de 113 mm (también en 90 mm), con perfiles, soleras y zócalos ocultos.'],
+  ['¿Qué tabique desmontable instalan?', 'Es un tabique desmontable para oficinas, de 113 mm (también en 90 mm), con perfiles, soleras y zócalos ocultos.'],
   ['¿Cuánto aísla del ruido?', 'Hasta 50 dB (Rw), con lana de roca de 70 mm.'],
   ['¿Qué vidrios admite?', 'Vidrio simple de 5+5 a 8+8 mm o doble de 5+5 a 6+6 mm, y persianas venecianas integradas entre vidrios como opción.'],
   ['¿Se pueden integrar puertas?', 'Sí. Puertas batientes o correderas, ciegas, de vidrio o mixtas, enrasadas por ambas caras.'],
-  ['¿Tienen detalles para arquitectos?', 'Sí. Puedes descargar el catálogo y los detalles DWG del tabique de 113 y 90 mm en esta página.'],
+  ['¿Tienen detalles para arquitectos?', 'Sí. Puedes descargar el catálogo y los detalles DWG del tabique desmontable de 113 y 90 mm en esta página.'],
 ];
 
 export const preguntasInicio = [
-  ['¿Qué hace Dryconing?', 'Construimos en seco con tres líneas: módulos tipo contenedor fabricados a medida, paneles SIP para edificación y tabiques.'],
+  ['¿Qué hace Dryconing?', 'Construimos en seco con tres líneas: módulos tipo contenedor fabricados a medida, paneles SIP para edificación y tabiques desmontables.'],
   ['¿Dónde está su fábrica?', 'Nuestra fábrica está en El Olivar 2834, La Pintana, y la oficina comercial en Av. Los Leones 1727, Of. 201, Providencia.'],
-  ['¿Trabajan fuera de Santiago?', 'Sí. Tenemos obras en las regiones Metropolitana, de Valparaíso, del Biobío y de La Araucanía.'],
+  ['¿Trabajan fuera de Santiago?', 'Sí. Además de la Región Metropolitana, hemos construido obras en las regiones de Valparaíso, del Biobío y de La Araucanía. Cuéntanos dónde está tu proyecto y lo conversamos.'],
   ['¿Cómo pido una cotización?', 'Escríbenos por WhatsApp al +56 9 4028 5652 o usa el formulario. Puedes enviarnos planos, bases de licitación o un requerimiento simple.'],
-  ['¿Es un contenedor marítimo reciclado?', 'No. Cada módulo se fabrica nuevo en nuestro taller de La Pintana, con estructura de acero y paneles aislados.'],
+  ['¿Es un contenedor marítimo reciclado?', 'No. Cada módulo se fabrica nuevo en nuestro taller de La Pintana, con estructura de acero y paneles aislantes, lo que garantiza una unidad habitable.'],
 ];
 export const preguntas = preguntasInicio;
 
@@ -312,10 +312,10 @@ export const fotosPrimacy = {
   obra: 'Edificio Consistorial de Santo Domingo',
   lugar: 'Santo Domingo, Región de Valparaíso',
   anio: '2021–2022',
-  datos: [['1.722 m²', 'de tabiques opacos y vidriados'], ['196', 'puertas opacas y vidriadas'], ['113 mm', 'espesor del tabique']],
+  datos: [['1.722 m²', 'de tabiques desmontables opacos y vidriados'], ['196', 'puertas opacas y vidriadas'], ['113 mm', 'espesor del tabique desmontable']],
   fotos: [
-    ['/img/primacy/santo-domingo-1.jpg', 'Pasillo con tabiques vidriados, Edificio Consistorial de Santo Domingo'],
-    ['/img/primacy/santo-domingo-2.jpg', 'Tabiques vidriados con puertas opacas'],
-    ['/img/primacy/santo-domingo-3.jpg', 'Puerta de vidrio y tabiques'],
+    ['/img/primacy/santo-domingo-1.jpg', 'Pasillo con tabiques desmontables vidriados, Edificio Consistorial de Santo Domingo'],
+    ['/img/primacy/santo-domingo-2.jpg', 'Tabiques desmontables vidriados con puertas opacas'],
+    ['/img/primacy/santo-domingo-3.jpg', 'Puerta de vidrio y tabiques desmontables'],
   ],
 };

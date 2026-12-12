@@ -1,4 +1,5 @@
 ---
+import { pic } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Quote from '../components/Quote.astro';
@@ -18,7 +19,7 @@ const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: '
         <div class="row"><a class="btn btn-y" href="#cotizar">Cotizar un módulo <span class="arr"><Icon n="arrow" /></span></a><a class="btn btn-ghost" href="#usos">Ver usos</a></div>
       </div>
       <div class="framed">
-        <img src="/img/modulos/hero.jpg" alt="Módulo tipo contenedor fabricado por Dryconing" fetchpriority="high" />
+        <img {...pic('/img/modulos/hero.jpg')} alt="Módulo tipo contenedor fabricado por Dryconing" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -32,7 +33,7 @@ const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: '
         <ol class="ol">{modulos.puntos.map((p) => <li>{p}</li>)}</ol>
       </div>
       <div class="framed">
-        <img src="/img/modulos/galeria-2.jpg" alt="Módulo tipo contenedor instalado en terreno" loading="lazy" />
+        <img {...pic('/img/modulos/galeria-2.jpg')} alt="Módulo tipo contenedor instalado en terreno" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
@@ -53,8 +54,8 @@ const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: '
         <p class="lead">Oficinas de faena, baños y camarines, control de acceso, salas y comedores, y módulos apilados.</p>
       </div>
       <div class="strip" id="strip">
-        {modulos.usos.map(([t, src], i) => <figure class="use"><img src={src} alt={`Módulo tipo contenedor para ${t.toLowerCase()}`} loading="lazy" /><figcaption><i>0{i + 1}</i>{t}</figcaption></figure>)}
-        {modulos.galeria.map(([src, alt]) => <figure class="use"><img src={src} alt={alt} loading="lazy" /><figcaption><i>Galería</i>{alt}</figcaption></figure>)}
+        {modulos.usos.map(([t, src], i) => <figure class="use"><img {...pic(src)} alt={`Módulo tipo contenedor para ${t.toLowerCase()}`} loading="lazy" decoding="async" /><figcaption><i>0{i + 1}</i>{t}</figcaption></figure>)}
+        {modulos.galeria.map(([src, alt]) => <figure class="use"><img {...pic(src)} alt={alt} loading="lazy" decoding="async" /><figcaption><i>Galería</i>{alt}</figcaption></figure>)}
       </div>
       <div class="strip-ctl">
         <div class="bar"><i id="sbar"></i></div>
@@ -68,7 +69,7 @@ const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: '
     <div class="wrap">
       <div class="sh"><div><p class="eyebrow">En obra</p><h2 class="h2">Instalaciones de faena con módulos.</h2></div><p class="lead">Fotos reales de una instalación de faena de Dryconing: oficinas, comedor y montaje.</p></div>
       <div class="mosaic">
-        {modulos.enObra.map(([src, alt]) => <figure><img src={src} alt={alt} loading="lazy" /><figcaption>{alt}</figcaption></figure>)}
+        {modulos.enObra.map(([src, alt]) => <figure><img {...pic(src)} alt={alt} loading="lazy" decoding="async" /><figcaption>{alt}</figcaption></figure>)}
       </div>
     </div>
   </section>
@@ -84,7 +85,7 @@ const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: '
 
   <Faq titulo="Preguntas sobre módulos" items={preguntasModulos} />
   <Quote titulo="Cotiza tu módulo" solucion="Módulos tipo contenedor" ejemplo="Ej.: 2 oficinas de 6 x 2,4 m en Quilicura, para marzo." />
-  <Lineas actual="modulos" eyebrow="Otras líneas" titulo="También construimos." lead="Paneles SIP para edificación y tabiques." />
+  <Lineas actual="modulos" eyebrow="Otras líneas" titulo="También construimos." lead="Paneles SIP para edificación y tabiques desmontables." />
 
   <script is:inline>
     {

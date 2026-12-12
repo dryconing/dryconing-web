@@ -1,4 +1,5 @@
 ---
+import { pic } from '../lib/img.js';
 // Muestra la foto si ya existe en /public; si no, un marcador rayado con el nombre.
 // Corre `npm run assets` para descargar las fotos del sitio actual.
 import fs from 'node:fs';
@@ -7,5 +8,5 @@ const { src, alt, label = alt, sub = '', ratio = '3/2', eager = false } = Astro.
 const has = src && fs.existsSync(path.join(process.cwd(), 'public', src));
 ---
 {has
-  ? <img class="pimg" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={`aspect-ratio:${ratio}`} />
+  ? <img class="pimg" {...pic(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={`aspect-ratio:${ratio}`} />
   : <div class="ph" role="img" aria-label={alt} style={`aspect-ratio:${ratio}`}><span>{label}</span>{sub && <small>{sub}</small>}</div>}

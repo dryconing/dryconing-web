@@ -1,4 +1,5 @@
 ---
+import { pic } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ObraCard from '../components/ObraCard.astro';
@@ -21,7 +22,7 @@ const lista = obras.filter((o) => o.linea === 'sip');
         <div class="row"><a class="btn btn-y" href="#cotizar">Cotizar con SIP <span class="arr"><Icon n="arrow" /></span></a><a class="btn btn-ghost" href="#fotos">Ver obras</a></div>
       </div>
       <div class="framed">
-        <img src="/img/sip/sip-estructura.jpg" alt="Muros y entrepiso de paneles SIP levantados en obra" fetchpriority="high" />
+        <img {...pic('/img/sip/sip-estructura.jpg')} alt="Muros y entrepiso de paneles SIP levantados en obra" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -49,7 +50,7 @@ const lista = obras.filter((o) => o.linea === 'sip');
     <div class="wrap">
       <div class="sh"><div><p class="eyebrow">En obra</p><h2 class="h2">Casas y obras con paneles SIP.</h2></div><p class="lead">Fotos reales de obras de Dryconing: del montaje a la casa terminada.</p></div>
       <div class="mosaic">
-        {fotosSip.map(([src, alt]) => <figure><img src={src} alt={alt} loading="lazy" /><figcaption>{alt}</figcaption></figure>)}
+        {fotosSip.map(([src, alt]) => <figure><img {...pic(src)} alt={alt} loading="lazy" decoding="async" /><figcaption>{alt}</figcaption></figure>)}
       </div>
     </div>
   </section>
@@ -74,5 +75,5 @@ const lista = obras.filter((o) => o.linea === 'sip');
   </section>
   <Faq titulo="Preguntas sobre paneles SIP" items={preguntasSip} />
   <Quote titulo="Cotiza con paneles SIP" solucion="Paneles SIP" ejemplo="Ej.: casa de 120 m² en Zapallar, con planos de arquitectura." />
-  <Lineas actual="sip" eyebrow="Otras líneas" titulo="También construimos." lead="Módulos tipo contenedor a medida y tabiques." />
+  <Lineas actual="sip" eyebrow="Otras líneas" titulo="También construimos." lead="Módulos tipo contenedor a medida y tabiques desmontables." />
 </Base>
