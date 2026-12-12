@@ -276,7 +276,7 @@ p{margin:0 0 1em}
 .form select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--y) 50%) right 6px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--y) 50%) right 0 center/7px 7px no-repeat}
 .form select option{color:var(--ink)}
 .form textarea{min-height:90px;resize:vertical}
-.form input::placeholder,.form textarea::placeholder{color:#6f7680}
+.form input::placeholder,.form textarea::placeholder{color:#6f7680;font-size:var(--t-sm)}
 .form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--y)}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .form .btn{justify-content:center;margin-top:6px}
