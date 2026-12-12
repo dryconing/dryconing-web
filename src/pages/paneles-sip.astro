@@ -7,7 +7,7 @@ import FileLink from '../components/FileLink.astro';
 import Quote from '../components/Quote.astro';
 import Faq from '../components/Faq.astro';
 import Lineas from '../components/Lineas.astro';
-import { sip, obras, fotosSip, seo, preguntasSip } from '../data/site.js';
+import { sip, obras, fotosSip, seo, preguntasSip, casoOrigami } from '../data/site.js';
 const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: 'Construcción con paneles SIP', serviceType: 'Construcción en seco con paneles SIP', provider: { '@type': 'GeneralContractor', name: 'Dryconing' }, areaServed: 'CL', description: seo.sip.description };
 const lista = obras.filter((o) => o.linea === 'sip');
 ---
@@ -52,6 +52,18 @@ const lista = obras.filter((o) => o.linea === 'sip');
       <div class="mosaic">
         {fotosSip.map(([src, alt]) => <figure><img {...pic(src)} alt={alt} loading="lazy" decoding="async" /><figcaption>{alt}</figcaption></figure>)}
       </div>
+    </div>
+  </section>
+
+  <section class="band paper" id="casa-origami">
+    <div class="wrap origami">
+      <div>
+        <p class="eyebrow">Caso destacado</p>
+        <h2 class="h2">{casoOrigami.nombre}.</h2>
+        <p class="lead">{casoOrigami.texto}</p>
+        <a class="btn btn-ink" href={casoOrigami.enlace} target="_blank" rel="noopener">Ver en ArchDaily <span class="arr"><Icon n="arrow" /></span></a>
+      </div>
+      <dl class="spec">{casoOrigami.datos.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
     </div>
   </section>
 

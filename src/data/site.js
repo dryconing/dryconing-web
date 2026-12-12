@@ -173,6 +173,20 @@ export const obras = [
   o('casa-brisas-santo-domingo', 'Casa Brisas de Santo Domingo', 'sip', 'Brisas de Santo Domingo', 'Región de Valparaíso', '', '2020/05/dryconing-brisas-05-360x230.jpg'),
 ];
 
+// Caso destacado SIP pedido por Victorio (12 dic 2026). Datos de la ficha en ArchDaily; sin fotos propias todavía.
+export const casoOrigami = {
+  nombre: 'Casa Origami',
+  texto: 'Casa de vacaciones en Zapallar, publicada en ArchDaily. Dryconing la construyó con paneles SIP: un sistema prefabricado que permitió levantar sus volúmenes de techos plegados con rapidez y buena aislación.',
+  datos: [
+    ['Ubicación', 'Zapallar, Región de Valparaíso'],
+    ['Año', '2018'],
+    ['Superficie', '182 m²'],
+    ['Arquitectura', 'Mas Fernández Arquitectos + OR Arquitectos'],
+    ['Construcción', 'Dryconing'],
+  ],
+  enlace: 'https://www.archdaily.com/es/927933/casa-origami-mas-fernandez-arquitectos-plus-or-arquitectos',
+};
+
 export const lineas = { premo: 'Tabiques desmontables', sip: 'Paneles SIP' };
 
 // Módulos tipo contenedor: textos y fotos del diseño que envió Victorio (PDF, 12 dic 2026).
@@ -234,7 +248,7 @@ export const preguntasSip = [
   ['¿Qué es un panel SIP?', 'Es un panel estructural de dos placas OSB con núcleo de poliestireno expandido (EPS). Se usa para muros, cielos y pisos, y se monta en seco.'],
   ['¿Los paneles SIP están certificados?', 'Sí. El sistema está certificado por IDIEM, inscrito en MINVU y SERVIU para obra pública y privada, y tiene certificación térmica MINVU por zona climática.'],
   ['¿Qué resistencia al fuego tienen?', 'F-15 en cielos, F-30 en muros aislados y F-60 en muros adosados.'],
-  ['¿Qué se puede construir con paneles SIP?', 'Viviendas, oficinas, edificios educacionales e instalaciones de faena. Algunas obras nuestras son Casa Lago Collico, Casa Zapallar y el Campus Creativo UNAB Bellavista.'],
+  ['¿Qué se puede construir con paneles SIP?', 'Viviendas, oficinas, edificios educacionales e instalaciones de faena. Algunas obras nuestras son Casa Origami, Casa Lago Collico, Casa Zapallar y el Campus Creativo UNAB Bellavista.'],
   ['¿Qué complementos suministran?', 'Vigas I-Joist, tableros de piso, paneles con terminación exterior, membranas de vapor y tratamiento antitermitas y antihongos.'],
 ];
 

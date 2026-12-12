@@ -480,3 +480,6 @@ p{margin:0 0 1em}
 /* Pie: logo centrado sobre la frase de marca */
 .ft .brand{display:flex;flex-direction:column;width:max-content;max-width:100%}
 .ft .brand .logo-box{align-self:center}
+.origami{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.origami .lead{margin:16px 0 28px}
+@media (max-width:860px){.origami{grid-template-columns:1fr;gap:32px}}
