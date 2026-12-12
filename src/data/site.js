@@ -205,6 +205,15 @@ export const modulos = {
     ['Traslado', 'Lo llevamos en camión pluma hasta tu terreno.'],
     ['Instalación', 'Lo nivelamos, lo conectamos y te lo entregamos listo para usar.'],
   ],
+  // Fotos reales: instalación de faena (dryconing.cl/obras/instalacion-de-faena)
+  enObra: [
+    ['/img/modulos/faena-oficinas-exterior.jpg', 'Módulos de oficina en una instalación de faena'],
+    ['/img/modulos/faena-oficinas-acceso.jpg', 'Acceso a un módulo de oficinas'],
+    ['/img/modulos/faena-comedor.jpg', 'Comedor de faena equipado'],
+    ['/img/modulos/faena-pasillo-oficinas.jpg', 'Pasillo interior de módulos de oficina'],
+    ['/img/modulos/faena-pasillo-obra.jpg', 'Interior de módulos en construcción'],
+    ['/img/modulos/faena-montaje.jpg', 'Montaje de módulos con paneles SIP'],
+  ],
   galeria: [
     ['/img/modulos/galeria-1.jpg', 'Módulo tipo contenedor terminado'],
     ['/img/modulos/galeria-2.jpg', 'Módulo tipo contenedor en terreno'],
@@ -256,7 +265,7 @@ export const sectores = [
 ];
 
 export const equipo = [
-  ['Verónica San Martín', 'Presidenta del directorio', 'Ingeniera comercial'],
+  ['Verónica San Martín', 'Gerente general', 'Ingeniera comercial'],
   ['Lilian San Martín', 'Directora adjunta', 'Abogada'],
   ['Pablo Deocares', 'Gerente general', 'Arquitecto'],
   ['Jaime Catril', 'Estudio de propuestas', 'Constructor'],

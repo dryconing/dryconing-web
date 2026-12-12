@@ -64,6 +64,15 @@ const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: '
     </div>
   </section>
 
+  <section class="band white" id="fotos">
+    <div class="wrap">
+      <div class="sh"><div><p class="eyebrow">En obra</p><h2 class="h2">Instalaciones de faena con módulos.</h2></div><p class="lead">Fotos reales de una instalación de faena de Dryconing: oficinas, comedor y montaje.</p></div>
+      <div class="mosaic">
+        {modulos.enObra.map(([src, alt]) => <figure><img src={src} alt={alt} loading="lazy" /><figcaption>{alt}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
   <section class="band paper">
     <div class="wrap">
       <div class="sh"><div><p class="eyebrow">Cómo funciona</p><h2 class="h2">De la cotización a la llave, en cuatro pasos.</h2></div></div>
