@@ -459,8 +459,8 @@ p{margin:0 0 1em}
   .row .btn{flex:1 1 100%;justify-content:center}
 }
 
-/* Todas las fotos: mismo desvanecimiento sutil de bordes que la portada, fundiéndose con el fondo */
-:root{--fade:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,0.06) 4%,rgba(0,0,0,0.2) 8%,rgba(0,0,0,0.42) 12%,rgba(0,0,0,0.66) 16%,rgba(0,0,0,0.86) 20%,rgba(0,0,0,1) 24%,rgba(0,0,0,1) 76%,rgba(0,0,0,0.86) 80%,rgba(0,0,0,0.66) 84%,rgba(0,0,0,0.42) 88%,rgba(0,0,0,0.2) 92%,rgba(0,0,0,0.06) 96%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,0.06) 4%,rgba(0,0,0,0.2) 8%,rgba(0,0,0,0.42) 12%,rgba(0,0,0,0.66) 16%,rgba(0,0,0,0.86) 20%,rgba(0,0,0,1) 24%,rgba(0,0,0,1) 76%,rgba(0,0,0,0.86) 80%,rgba(0,0,0,0.66) 84%,rgba(0,0,0,0.42) 88%,rgba(0,0,0,0.2) 92%,rgba(0,0,0,0.06) 96%,rgba(0,0,0,0) 100%)}
+/* Fotos fuera de la portada: desvanecimiento de bordes más leve (solo el 10% de cada borde) */
+:root{--fade:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 2.5%,rgba(0,0,0,.7) 5%,rgba(0,0,0,.92) 7.5%,#000 10%,#000 90%,rgba(0,0,0,.92) 92.5%,rgba(0,0,0,.7) 95%,rgba(0,0,0,.35) 97.5%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 2.5%,rgba(0,0,0,.7) 5%,rgba(0,0,0,.92) 7.5%,#000 10%,#000 90%,rgba(0,0,0,.92) 92.5%,rgba(0,0,0,.7) 95%,rgba(0,0,0,.35) 97.5%,rgba(0,0,0,0) 100%)}
 .framed img,.pimg,.use img,.mosaic img,.line .img img,.tile img,.stack a img,.obra .pic img{border-radius:0;-webkit-mask-image:var(--fade);-webkit-mask-composite:source-in;mask-image:var(--fade);mask-composite:intersect}
 .framed::before{display:none}
 .obra .pic,.mosaic figure,.use,.stack a,.framed,.ink .mosaic figure,.ink .obra .pic,.ink .use,.line .img{background:none;border-radius:0}
