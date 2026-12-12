@@ -19,6 +19,8 @@ export const empresa = {
   fabrica: { titulo: 'Fábrica', linea1: 'El Olivar 2834', linea2: 'La Pintana, Santiago' },
   mapa: 'https://www.google.com/maps/search/?api=1&query=Av.+Los+Leones+1727+Providencia+Santiago',
   mapaFabrica: 'https://www.google.com/maps/search/?api=1&query=El+Olivar+2834+La+Pintana+Santiago',
+  mapaEmbed: 'https://www.google.com/maps?q=Av.+Los+Leones+1727,+Providencia,+Santiago,+Chile&z=16&output=embed',
+  mapaFabricaEmbed: 'https://www.google.com/maps?q=El+Olivar+2834,+La+Pintana,+Santiago,+Chile&z=16&output=embed',
   linkedin: '', // PENDIENTE: URL de la página de empresa en LinkedIn
   gtm: '', // PENDIENTE: ID de Google Tag Manager (GTM-XXXX) para medir campañas SEM y conversiones
 };

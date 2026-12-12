@@ -32,8 +32,12 @@ const ini = (n) => n.split(' ').slice(0, 2).map((p) => p[0]).join('');
     <div class="wrap">
       <div class="sh"><div><p class="eyebrow">Dónde estamos</p><h2 class="h2">Oficina y fábrica.</h2></div></div>
       <div class="cards">
-        {[[empresa.oficina, empresa.mapa], [empresa.fabrica, empresa.mapaFabrica]].map(([l, m], i) => (
-          <a class="card go-card" href={m} target="_blank" rel="noopener"><span class="num">0{i + 1} · {l.titulo}</span><h3>{l.linea1}</h3><p>{l.linea2}</p><span class="more">Ver en el mapa <Icon n="arrow" /></span></a>
+        {[[empresa.oficina, empresa.mapa, empresa.mapaEmbed], [empresa.fabrica, empresa.mapaFabrica, empresa.mapaFabricaEmbed]].map(([l, m, e]) => (
+          <div class="card map-card">
+            <span class="num">{l.titulo}</span><h3>{l.linea1}</h3><p>{l.linea2}</p>
+            <div class="map"><iframe src={e} title={`Mapa: ${l.titulo}, ${l.linea1}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <a class="more" href={m} target="_blank" rel="noopener">Abrir en Google Maps <Icon n="arrow" /></a>
+          </div>
         ))}
       </div>
     </div>
