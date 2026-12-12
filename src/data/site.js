@@ -8,6 +8,8 @@ export const empresa = {
   razonSocial: 'Dryconing S.A.', // así aparece en el diseño (PDF); el sitio actual dice Socreyco. PENDIENTE confirmar
   desde: 2010,
   emailVentas: 'ventas@dryconing.cl', // destino del formulario de cotización
+  // El formulario se envía por FormSubmit (sin cuenta). El primer envío manda un correo de activación a ventas@ que hay que confirmar una vez.
+  formEndpoint: 'https://formsubmit.co/ajax/ventas@dryconing.cl',
   emailContacto: 'contacto@dryconing.cl',
   telefono: '+56 2 2205 0348',
   telefonoHref: '+56222050348',

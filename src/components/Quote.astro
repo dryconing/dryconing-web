@@ -1,6 +1,6 @@
 ---
-// Sección "Cotiza tu módulo" del diseño. El formulario arma el mensaje y lo abre en WhatsApp;
-// también ofrece enviarlo por correo a ventas@. PENDIENTE: un backend si se quiere recibir sin abrir apps.
+// Sección "Cotiza tu proyecto". El formulario se envía por correo a ventas@dryconing.cl (FormSubmit);
+// WhatsApp queda como alternativa.
 import Icon from './Icon.astro';
 import { empresa } from '../data/site.js';
 const { titulo = 'Cotiza tu proyecto', solucion = 'Aún no lo sé', ejemplo = 'Ej.: 2 oficinas modulares en Quilicura, o 300 m² de tabiques en Las Condes.' } = Astro.props;
@@ -11,7 +11,7 @@ const opciones = ['Módulos tipo contenedor', 'Paneles SIP', 'Tabiques', 'Aún n
     <div>
       <p class="eyebrow">Cotizar</p>
       <h2 class="h2">{titulo}</h2>
-      <p class="lead">Déjanos tu nombre y teléfono, y te contactamos para conversar tu proyecto. Si prefieres, llámanos o escríbenos.</p>
+      <p class="lead">Déjanos tu nombre, correo y teléfono, y te contactamos para conversar tu proyecto. Si prefieres, llámanos o escríbenos.</p>
       <ul class="contact-list">
         <li><span class="ico"><Icon n="wa" /></span><span><small>Teléfono y WhatsApp</small><a href={`https://wa.me/${empresa.whatsappHref}`} target="_blank" rel="noopener">{empresa.whatsapp}</a></span></li>
         <li><span class="ico"><Icon n="phone" /></span><span><small>Oficina</small><a href={`tel:${empresa.telefonoHref}`}>{empresa.telefono}</a></span></li>
@@ -23,6 +23,8 @@ const opciones = ['Módulos tipo contenedor', 'Paneles SIP', 'Tabiques', 'Aún n
         <label>Nombre*<input name="nombre" autocomplete="name" required /></label>
         <label>Teléfono o WhatsApp*<input name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 ..." required /></label>
       </div>
+      <label>Correo*<input name="email" type="email" autocomplete="email" placeholder="nombre@empresa.cl" required /></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
       <label>Solución
         <select name="solucion" id="qsol">{opciones.map((o) => <option selected={o === solucion}>{o}</option>)}</select>
       </label>
@@ -30,11 +32,12 @@ const opciones = ['Módulos tipo contenedor', 'Paneles SIP', 'Tabiques', 'Aún n
       <label>Mensaje (opcional)<textarea name="mensaje" placeholder={ejemplo}></textarea></label>
       <button class="btn btn-y" type="submit">Pedir cotización <span class="arr"><Icon n="arrow" /></span></button>
       <p class="note">Usamos tus datos solo para responder esta consulta.</p>
-      <a class="alt-link" id="qmail" href={`mailto:${empresa.emailVentas}`}>Prefiero enviarlo por correo</a>
-      <p class="ok" id="qok" role="status">Tu mensaje quedó listo en WhatsApp. Si no se abrió, escríbenos al {empresa.whatsapp}.</p>
+      <a class="alt-link" id="qwa" href={`https://wa.me/${empresa.whatsappHref}`} target="_blank" rel="noopener">Prefiero escribir por WhatsApp</a>
+      <p class="ok" id="qok" role="status">Recibimos tu solicitud. Te contactaremos pronto.</p>
+      <p class="ok err" id="qerr" role="alert">No pudimos enviarla. Escríbenos a <a href={`mailto:${empresa.emailVentas}`}>{empresa.emailVentas}</a> o al WhatsApp {empresa.whatsapp}.</p>
     </form>
   </div>
-  <script is:inline define:vars={{ wa: empresa.whatsappHref, to: empresa.emailVentas }}>
+  <script is:inline define:vars={{ wa: empresa.whatsappHref, endpoint: empresa.formEndpoint }}>
     {
       const f = document.getElementById('qf');
       const q = new URLSearchParams(location.search).get('linea');
@@ -46,18 +49,37 @@ const opciones = ['Módulos tipo contenedor', 'Paneles SIP', 'Tabiques', 'Aún n
         const d = Object.fromEntries(new FormData(f));
         return [`Hola, quiero cotizar: ${d.solucion}.`, `Nombre: ${d.nombre}`, `Teléfono: ${d.telefono}`, d.uso && `Proyecto: ${d.uso}`, d.mensaje, origenTxt()].filter(Boolean).join('\n');
       };
-      f.addEventListener('submit', (e) => {
+      const btn = f.querySelector('button[type=submit]');
+      f.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!f.reportValidity()) return;
-        document.getElementById('qok').style.display = 'block';
-        let origen = {}; try { origen = JSON.parse(sessionStorage.getItem('dc_origen') || '{}'); } catch (err) {}
-        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', solucion: new FormData(f).get('solucion'), canal: 'whatsapp', ...origen });
-        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(texto())}`, '_blank', 'noopener');
-      });
-      document.getElementById('qmail').addEventListener('click', (e) => {
-        if (!f.reportValidity()) { e.preventDefault(); return; }
+        const ok = document.getElementById('qok'), err = document.getElementById('qerr');
+        ok.style.display = err.style.display = 'none';
         const d = Object.fromEntries(new FormData(f));
-        e.currentTarget.href = `mailto:${to}?subject=${encodeURIComponent('Cotización web: ' + d.solucion)}&body=${encodeURIComponent(texto())}`;
+        if (d._honey) return;
+        let origen = {}; try { origen = JSON.parse(sessionStorage.getItem('dc_origen') || '{}'); } catch (x) {}
+        btn.disabled = true;
+        try {
+          const r = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              _subject: `Cotización web: ${d.solucion} · ${d.nombre}`, _template: 'table', _captcha: 'false', _replyto: d.email,
+              Nombre: d.nombre, Correo: d.email, 'Teléfono': d.telefono, 'Solución': d.solucion,
+              Proyecto: d.uso || '-', Mensaje: d.mensaje || '-', Origen: origenTxt() || 'directo', 'Página': location.pathname,
+            }),
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || String(j.success) === 'false') throw new Error('envío');
+          ok.style.display = 'block'; f.reset();
+          (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', solucion: d.solucion, canal: 'formulario', ...origen });
+        } catch (x) {
+          err.style.display = 'block';
+        } finally { btn.disabled = false; }
+      });
+      document.getElementById('qwa').addEventListener('click', (e) => {
+        if (!f.checkValidity()) return;
+        e.currentTarget.href = `https://wa.me/${wa}?text=${encodeURIComponent(texto())}`;
       });
     }
   </script>

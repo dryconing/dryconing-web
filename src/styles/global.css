@@ -283,6 +283,7 @@ p{margin:0 0 1em}
 .form .note{font-size:var(--t-label);color:var(--soft);margin:0}
 .form .alt-link{font-size:var(--t-sm);color:#fff;font-weight:600}
 .form .ok{display:none;margin:0;padding:12px 14px;border-radius:12px;background:rgba(46,153,97,.18);color:#bdf0d2;font-size:var(--t-sm)}
+.form .ok.err{background:rgba(220,70,60,.18);color:#ffc9c3}.form .ok.err a{color:inherit}
 @media (max-width:900px){.quote{grid-template-columns:1fr}}
 @media (max-width:520px){.form .two{grid-template-columns:1fr}}
 
