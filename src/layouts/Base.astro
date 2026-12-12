@@ -75,37 +75,43 @@ const wa = `https://wa.me/${empresa.whatsappHref}`;
   <footer class="ft">
     <div class="wrap">
       <div class="cols">
-        <div>
+        <div class="brand">
           <a class="logo-box" href="/"><img src="/img/logo-dryconing.png" alt="Dryconing" width="140" height="48" /></a>
-          <p class="pitch">Módulos, paneles SIP y tabiques. Construcción en seco desde {empresa.desde}.</p>
+          <p class="pitch">Tabiques, paneles SIP y módulos. Construcción en seco desde {empresa.desde}.</p>
         </div>
         <div>
           <h4>Soluciones</h4>
           <ul>
-            {lineasInfo.map((l) => <li><a href={l.href}>{l.num} · {l.nombre}</a></li>)}
+            {lineasInfo.map((l) => <li><a href={l.href}>{l.corto}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul>
             <li><a href="/obras/">Obras</a></li>
+            <li><a href="/nosotros/">Nosotros</a></li>
+            <li><a href="/contacto/">Contacto</a></li>
           </ul>
         </div>
         <div>
           <h4>Contacto</h4>
-          <ul>
-            <li><a href={wa} target="_blank" rel="noopener">WhatsApp {empresa.whatsapp}</a></li>
-            <li><a href={`tel:${empresa.telefonoHref}`}>Oficina {empresa.telefono}</a></li>
-            <li><a href={`mailto:${empresa.emailVentas}`}>{empresa.emailVentas}</a></li>
+          <ul class="kv">
+            <li><small>WhatsApp</small><a href={wa} target="_blank" rel="noopener">{empresa.whatsapp}</a></li>
+            <li><small>Oficina</small><a href={`tel:${empresa.telefonoHref}`}>{empresa.telefono}</a></li>
+            <li><small>Correo</small><a href={`mailto:${empresa.emailVentas}`}>{empresa.emailVentas}</a></li>
           </ul>
         </div>
         <div>
           <h4>Dónde estamos</h4>
-          <ul>
-            <li><a href={empresa.mapa} target="_blank" rel="noopener">{empresa.oficina.linea1}, {empresa.oficina.linea2} ↗</a></li>
-            <li><a href={empresa.mapaFabrica} target="_blank" rel="noopener">Fábrica: {empresa.fabrica.linea1}, {empresa.fabrica.linea2} ↗</a></li>
+          <ul class="kv">
+            <li><small>Oficina</small><a href={empresa.mapa} target="_blank" rel="noopener">{empresa.oficina.linea1}, {empresa.oficina.linea2} ↗</a></li>
+            <li><small>Fábrica</small><a href={empresa.mapaFabrica} target="_blank" rel="noopener">{empresa.fabrica.linea1}, {empresa.fabrica.linea2} ↗</a></li>
           </ul>
         </div>
       </div>
       <p class="word" aria-hidden="true">DRYCONING</p>
       <div class="base">
         <span>© {new Date().getFullYear()} {empresa.razonSocial}</span>
-        <nav aria-label="Empresa"><a href="/nosotros/">Acerca de nosotros</a><a href="/contacto/">Contacto</a></nav>
       </div>
     </div>
   </footer>
