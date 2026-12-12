@@ -12,10 +12,10 @@ const nS = obras.filter((o) => o.linea === 'sip').length;
       <p class="crumb"><a href="/">Inicio</a> / Obras</p>
       <p class="eyebrow">Portafolio</p>
       <h1>Obras de construcción <span class="y">en seco</span>.</h1>
-      <p class="lead">Oficinas, hospitales, edificios públicos, campus y viviendas con tabiques Premo y paneles SIP, desde la Región de Valparaíso hasta La Araucanía.</p>
+      <p class="lead">Oficinas, hospitales, edificios públicos, campus y viviendas con tabiques y paneles SIP, desde la Región de Valparaíso hasta La Araucanía.</p>
       <div class="stats">
         <div><b>{obras.length}</b><span>obras destacadas</span></div>
-        <div><b>{nP}</b><span>con tabiques Premo</span></div>
+        <div><b>{nP}</b><span>con tabiques</span></div>
         <div><b>{nS}</b><span>con paneles SIP</span></div>
         <div><b>{new Date().getFullYear() - 2010}+</b><span>años construyendo en seco</span></div>
       </div>
@@ -25,7 +25,7 @@ const nS = obras.filter((o) => o.linea === 'sip').length;
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filtrar obras">
         <button type="button" data-f="all" aria-pressed="true">Todas ({obras.length})</button>
-        <button type="button" data-f="premo" aria-pressed="false">Tabiques Premo</button>
+        <button type="button" data-f="premo" aria-pressed="false">Tabiques</button>
         <button type="button" data-f="sip" aria-pressed="false">Paneles SIP</button>
       </div>
       <div class="works" id="obras">{obras.map((o) => <ObraCard o={o} />)}</div>

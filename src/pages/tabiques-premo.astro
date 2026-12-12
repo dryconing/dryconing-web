@@ -7,21 +7,21 @@ import Quote from '../components/Quote.astro';
 import Faq from '../components/Faq.astro';
 import Lineas from '../components/Lineas.astro';
 import { primacy, obras, fotosPrimacy, seo, preguntasPrimacy } from '../data/site.js';
-const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: 'Tabiques de oficina Premo Primacy', serviceType: 'Tabiques desmontables para oficinas', provider: { '@type': 'GeneralContractor', name: 'Dryconing' }, areaServed: 'CL', description: seo.premo.description };
+const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: 'Tabiques', serviceType: 'Tabiques desmontables para oficinas', provider: { '@type': 'GeneralContractor', name: 'Dryconing' }, areaServed: 'CL', description: seo.premo.description };
 const lista = obras.filter((o) => o.linea === 'premo');
 ---
-<Base title={seo.premo.title} description={seo.premo.description} image="/img/primacy/santo-domingo-1.jpg" crumbs={[['Tabiques de oficina Premo Primacy', '/tabiques-premo/']]} schema={servicio}>
+<Base title={seo.premo.title} description={seo.premo.description} image="/img/primacy/santo-domingo-1.jpg" crumbs={[['Tabiques', '/tabiques-premo/']]} schema={servicio}>
   <section class="ptop ink grid-bg">
     <div class="wrap split">
       <div>
-        <p class="crumb"><a href="/">Inicio</a> / Tabiques de oficina Premo Primacy</p>
-        <p class="eyebrow">03 · Tabiques de oficina Premo Primacy</p>
-        <h1>Tabiques de oficina <span class="y">vidriados</span>, sin marcos.</h1>
+        <p class="crumb"><a href="/">Inicio</a> / Tabiques</p>
+        <p class="eyebrow">03 · Tabiques</p>
+        <h1>Tabiques <span class="y">vidriados</span>, sin marcos.</h1>
         <p class="lead">{primacy.resumen}</p>
         <div class="row"><a class="btn btn-y" href="#cotizar">Cotizar tabiques <span class="arr"><Icon n="arrow" /></span></a><a class="btn btn-ghost" href="#ficha">Ficha técnica</a></div>
       </div>
       <div class="framed port">
-        <img src="/img/primacy/santo-domingo-1.jpg" alt="Pasillo con tabiques Primacy vidriados" fetchpriority="high" />
+        <img src="/img/primacy/santo-domingo-1.jpg" alt="Pasillo con tabiques vidriados" fetchpriority="high" />
         <p class="tagline"><small>Obra Dryconing</small>{fotosPrimacy.obra}</p>
       </div>
     </div>
@@ -42,8 +42,8 @@ const lista = obras.filter((o) => o.linea === 'premo');
             {primacy.datos.map(([k, v]) => <><dt>{k}</dt><dd>{v.startsWith('PENDIENTE') ? <span class="pend">Por confirmar</span> : v}</dd></>)}
           </dl>
           <div class="dl" style="margin-top:28px">
-            <FileLink item={primacy.catalogo} label="Catálogo Premo" kind="PDF" />
-            <FileLink item={primacy.dwg} label="Detalles Primacy 113 y 90" kind="DWG" />
+            <FileLink item={primacy.catalogo} label="Catálogo de tabiques" kind="PDF" />
+            <FileLink item={primacy.dwg} label="Detalles del tabique 113 y 90 mm" kind="DWG" />
             <a href={primacy.video} target="_blank" rel="noopener">Video del sistema <small>VIMEO</small></a>
           </div>
         </div>
@@ -58,7 +58,7 @@ const lista = obras.filter((o) => o.linea === 'premo');
     <div class="wrap">
       <div class="sh">
         <div><p class="eyebrow">Caso real · {fotosPrimacy.anio}</p><h2 class="h2">{fotosPrimacy.obra}.</h2></div>
-        <p class="lead">Provisión e instalación de tabiques desmontables Premo línea Primacy 113 en {fotosPrimacy.lugar}.</p>
+        <p class="lead">Provisión e instalación de tabiques de 113 mm en {fotosPrimacy.lugar}.</p>
       </div>
       <div class="stats" style="margin-bottom:clamp(40px,5vw,64px)">
         {fotosPrimacy.datos.map(([f, d]) => <div><b class="y">{f}</b><span>{d}</span></div>)}
@@ -71,11 +71,11 @@ const lista = obras.filter((o) => o.linea === 'premo');
 
   <section class="band paper">
     <div class="wrap">
-      <div class="sh"><div><p class="eyebrow">Obras</p><h2 class="h2">Oficinas, hospitales y edificios con tabiques Premo.</h2></div><a class="btn btn-ink" href="/obras/">Todas las obras <span class="arr"><Icon n="arrow" /></span></a></div>
+      <div class="sh"><div><p class="eyebrow">Obras</p><h2 class="h2">Oficinas, hospitales y edificios con tabiques.</h2></div><a class="btn btn-ink" href="/obras/">Todas las obras <span class="arr"><Icon n="arrow" /></span></a></div>
       <div class="works">{lista.map((o) => <ObraCard o={o} />)}</div>
     </div>
   </section>
-  <Faq titulo="Preguntas sobre tabiques Primacy" items={preguntasPrimacy} />
-  <Quote titulo="Cotiza tus tabiques de oficina" solucion="Tabiques Premo Primacy" ejemplo="Ej.: 40 metros lineales de tabique vidriado con 6 puertas, en Las Condes." />
+  <Faq titulo="Preguntas sobre tabiques" items={preguntasPrimacy} />
+  <Quote titulo="Cotiza tus tabiques" solucion="Tabiques" ejemplo="Ej.: 40 metros lineales de tabique vidriado con 6 puertas, en Las Condes." />
   <Lineas actual="premo" eyebrow="Otras líneas" titulo="También construimos." lead="Módulos tipo contenedor a medida y construcción con paneles SIP." />
 </Base>

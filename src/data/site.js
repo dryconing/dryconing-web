@@ -25,7 +25,7 @@ export const empresa = {
 export const nav = [
   { href: '/modulos-tipo-contenedor/', label: 'Módulos' },
   { href: '/paneles-sip/', label: 'Paneles SIP' },
-  { href: '/tabiques-premo/', label: 'Tabiques de oficina' },
+  { href: '/tabiques-premo/', label: 'Tabiques' },
   { href: '/obras/', label: 'Obras' },
   { href: '/nosotros/', label: 'Nosotros' },
 ];
@@ -47,7 +47,7 @@ export const lineasInfo = [
     puntos: ['Certificado IDIEM', 'Fuego F-15 a F-60', 'Aislación térmica'],
   },
   {
-    id: 'premo', num: '03', nombre: 'Tabiques de oficina Premo Primacy', corto: 'Tabiques Primacy',
+    id: 'premo', num: '03', nombre: 'Tabiques', corto: 'Tabiques',
     href: '/tabiques-premo/', img: '/img/primacy/santo-domingo-2.jpg',
     para: 'Para oficinas, salud y edificios públicos',
     resumen: 'Tabiques desmontables vidriados y opacos de 113 mm, con perfiles ocultos y hasta 50 dB (Rw) de aislación acústica. Suministro e instalación.',
@@ -67,7 +67,7 @@ export const porque = [
 export const seo = {
   inicio: {
     title: 'Dryconing | Construcción en seco: módulos, SIP y tabiques',
-    description: 'Módulos tipo contenedor, paneles SIP y tabiques de oficina Premo Primacy en Santiago y regiones. Fabricamos e instalamos. Cotiza por WhatsApp.',
+    description: 'Módulos tipo contenedor, paneles SIP y tabiques en Santiago y regiones. Fabricamos e instalamos. Cotiza por WhatsApp.',
   },
   modulos: {
     title: 'Módulos tipo contenedor a medida en Santiago',
@@ -78,7 +78,7 @@ export const seo = {
     description: 'Construcción con paneles SIP (OSB + EPS) certificados por IDIEM, inscritos en MINVU y SERVIU. Casas, colegios y faenas. Resistencia al fuego F-15 a F-60.',
   },
   premo: {
-    title: 'Tabiques de oficina vidriados Premo Primacy',
+    title: 'Tabiques vidriados y opacos para oficinas',
     description: 'Tabiques desmontables de vidrio y opacos para oficinas: 113 mm, perfiles ocultos y hasta 50 dB (Rw). Suministro e instalación en Santiago y regiones.',
   },
   obras: {
@@ -87,11 +87,11 @@ export const seo = {
   },
   nosotros: {
     title: 'Empresa de construcción en seco desde 2010',
-    description: 'Dryconing construye en seco desde 2010: módulos tipo contenedor, paneles SIP y tabiques Premo. Oficina en Providencia y fábrica en La Pintana, Santiago.',
+    description: 'Dryconing construye en seco desde 2010: módulos tipo contenedor, paneles SIP y tabiques. Oficina en Providencia y fábrica en La Pintana, Santiago.',
   },
   contacto: {
     title: 'Contacto y cotización',
-    description: 'Cotiza módulos tipo contenedor, paneles SIP o tabiques de oficina. WhatsApp +56 9 4028 5652, oficina +56 2 2205 0348, ventas@dryconing.cl.',
+    description: 'Cotiza módulos tipo contenedor, paneles SIP o tabiques. WhatsApp +56 9 4028 5652, oficina +56 2 2205 0348, ventas@dryconing.cl.',
   },
 };
 
@@ -99,7 +99,7 @@ export const seo = {
 // Fuentes: dryconing.cl/tabiques-premo y ficha PRIMACY de Premosa en ArchiExpo, leídas el 12 dic 2026.
 export const primacy = {
   id: 'primacy',
-  nombre: 'Primacy',
+  nombre: 'Tabiques',
   resumen: 'Tabique desmontable para oficinas con perfiles, soleras y zócalos ocultos. Paños de vidrio limpios, sin marcos a la vista, y buena aislación acústica entre recintos.',
   datos: [
     ['Espesor', '113 mm (también en 90 mm)'],
@@ -166,7 +166,7 @@ export const obras = [
   o('casa-brisas-santo-domingo', 'Casa Brisas de Santo Domingo', 'sip', 'Brisas de Santo Domingo', 'Región de Valparaíso', '', '2020/05/dryconing-brisas-05-360x230.jpg'),
 ];
 
-export const lineas = { premo: 'Tabiques Premo', sip: 'Paneles SIP' };
+export const lineas = { premo: 'Tabiques', sip: 'Paneles SIP' };
 
 // Módulos tipo contenedor: textos y fotos del diseño que envió Victorio (PDF, 12 dic 2026).
 export const modulos = {
@@ -223,15 +223,15 @@ export const preguntasSip = [
 ];
 
 export const preguntasPrimacy = [
-  ['¿Qué es un tabique Premo Primacy?', 'Es un tabique desmontable para oficinas, de 113 mm (también en 90 mm), con perfiles, soleras y zócalos ocultos.'],
+  ['¿Qué tabique instalan?', 'Es un tabique desmontable para oficinas, de 113 mm (también en 90 mm), con perfiles, soleras y zócalos ocultos.'],
   ['¿Cuánto aísla del ruido?', 'Hasta 50 dB (Rw), con núcleo de lana de roca de 75 mm.'],
   ['¿Qué vidrios admite?', 'Vidrio simple o doble, de 3+3 a 8+8 mm, y persianas venecianas integradas entre vidrios como opción.'],
   ['¿Se pueden integrar puertas?', 'Sí. Puertas batientes o correderas, ciegas, de vidrio o mixtas, enrasadas por ambas caras.'],
-  ['¿Tienen detalles para arquitectos?', 'Sí. Puedes descargar el catálogo Premo y los detalles DWG de Primacy 113 y 90 en esta página.'],
+  ['¿Tienen detalles para arquitectos?', 'Sí. Puedes descargar el catálogo y los detalles DWG del tabique de 113 y 90 mm en esta página.'],
 ];
 
 export const preguntasInicio = [
-  ['¿Qué hace Dryconing?', 'Construimos en seco con tres líneas: módulos tipo contenedor fabricados a medida, paneles SIP para edificación y tabiques de oficina Premo Primacy.'],
+  ['¿Qué hace Dryconing?', 'Construimos en seco con tres líneas: módulos tipo contenedor fabricados a medida, paneles SIP para edificación y tabiques.'],
   ['¿Dónde está su fábrica?', 'Nuestra fábrica está en El Olivar 2834, La Pintana, y la oficina comercial en Av. Los Leones 1727, Of. 201, Providencia.'],
   ['¿Trabajan fuera de Santiago?', 'Sí. Tenemos obras en las regiones Metropolitana, de Valparaíso, del Biobío y de La Araucanía.'],
   ['¿Cómo pido una cotización?', 'Escríbenos por WhatsApp al +56 9 4028 5652 o usa el formulario. Puedes enviarnos planos, bases de licitación o un requerimiento simple.'],
@@ -291,10 +291,10 @@ export const fotosPrimacy = {
   obra: 'Edificio Consistorial de Santo Domingo',
   lugar: 'Santo Domingo, Región de Valparaíso',
   anio: '2021–2022',
-  datos: [['1.722 m²', 'de tabiques opacos y vidriados'], ['196', 'puertas opacas y vidriadas'], ['Primacy 113', 'línea instalada']],
+  datos: [['1.722 m²', 'de tabiques opacos y vidriados'], ['196', 'puertas opacas y vidriadas'], ['113 mm', 'espesor del tabique']],
   fotos: [
-    ['/img/primacy/santo-domingo-1.jpg', 'Pasillo con tabiques Primacy vidriados, Edificio Consistorial de Santo Domingo'],
-    ['/img/primacy/santo-domingo-2.jpg', 'Tabiques Primacy vidriados con puertas opacas'],
-    ['/img/primacy/santo-domingo-3.jpg', 'Puerta de vidrio y tabiques Primacy'],
+    ['/img/primacy/santo-domingo-1.jpg', 'Pasillo con tabiques vidriados, Edificio Consistorial de Santo Domingo'],
+    ['/img/primacy/santo-domingo-2.jpg', 'Tabiques vidriados con puertas opacas'],
+    ['/img/primacy/santo-domingo-3.jpg', 'Puerta de vidrio y tabiques'],
   ],
 };
