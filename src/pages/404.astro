@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Página no encontrada" description="La página que buscas no existe." cotizar="/contacto/" noindex>
+  <section class="ptop ink grid-bg" style="min-height:80vh">
+    <div class="wrap">
+      <p class="eyebrow">Error 404</p>
+      <h1><span class="out">404.</span> Esta pared <span class="y">no existe</span>.</h1>
+      <p class="lead">Puede que haya cambiado de dirección con el nuevo sitio.</p>
+      <div class="row"><a class="btn btn-y" href="/">Ir al inicio <span class="arr"><Icon n="arrow" /></span></a><a class="btn btn-ghost" href="/obras/">Ver obras</a></div>
+    </div>
+  </section>
+</Base>

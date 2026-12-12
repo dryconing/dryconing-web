@@ -1,0 +1,13 @@
+---
+import Photo from './Photo.astro';
+import { lineas } from '../data/site.js';
+const { o } = Astro.props;
+---
+<article class="obra" data-linea={o.linea}>
+  <div class="pic">
+    <Photo src={o.img} alt={`${o.nombre}, ${o.lugar}`} label={o.nombre} sub={o.lugar} ratio="4/3" />
+    <span class={`tag ${o.linea}`}>{lineas[o.linea]}</span>
+  </div>
+  <h3>{o.nombre}</h3>
+  <p>{o.lugar}, {o.region}{o.anio && ` · ${o.anio}`}</p>
+</article>

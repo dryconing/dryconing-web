@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Quote from '../components/Quote.astro';
+import Icon from '../components/Icon.astro';
+import { empresa, seo } from '../data/site.js';
+const wa = `https://wa.me/${empresa.whatsappHref}`;
+---
+<Base title={seo.contacto.title} description={seo.contacto.description} crumbs={[['Contacto', '/contacto/']]}>
+  <section class="ptop paper">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Inicio</a> / Contacto</p>
+      <p class="eyebrow">Contacto</p>
+      <h1>Hablemos <span class="out">de tu</span> obra.</h1>
+      <div class="cards three">
+        <a class="card go-card" href={wa} target="_blank" rel="noopener"><span class="num">WhatsApp</span><h3>{empresa.whatsapp}</h3><p>Respuesta rápida en horario hábil.</p><span class="more">Escribir <Icon n="arrow" /></span></a>
+        <a class="card go-card" href={`tel:${empresa.telefonoHref}`}><span class="num">Oficina</span><h3>{empresa.telefono}</h3><p>{empresa.oficina.linea1}, {empresa.oficina.linea2}</p><span class="more">Llamar <Icon n="arrow" /></span></a>
+        <a class="card go-card" href={`mailto:${empresa.emailVentas}`}><span class="num">Correo</span><h3>{empresa.emailVentas}</h3><p>Fábrica en {empresa.fabrica.linea1}, {empresa.fabrica.linea2}.</p><span class="more">Escribir correo <Icon n="arrow" /></span></a>
+      </div>
+    </div>
+  </section>
+  <Quote titulo="Cotiza tu proyecto" />
+</Base>

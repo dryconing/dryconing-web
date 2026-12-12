@@ -1,0 +1,64 @@
+---
+// Sección "Cotiza tu módulo" del diseño. El formulario arma el mensaje y lo abre en WhatsApp;
+// también ofrece enviarlo por correo a ventas@. PENDIENTE: un backend si se quiere recibir sin abrir apps.
+import Icon from './Icon.astro';
+import { empresa } from '../data/site.js';
+const { titulo = 'Cotiza tu proyecto', solucion = 'Aún no lo sé', ejemplo = 'Ej.: 2 oficinas modulares en Quilicura, o 300 m² de tabiques en Las Condes.' } = Astro.props;
+const opciones = ['Módulos tipo contenedor', 'Paneles SIP', 'Tabiques Premo Primacy', 'Aún no lo sé'];
+---
+<section class="band ink grid-bg" id="cotizar">
+  <div class="wrap quote">
+    <div>
+      <p class="eyebrow">Cotizar</p>
+      <h2 class="h2">{titulo}</h2>
+      <p class="lead">Déjanos tu nombre y teléfono, y te contactamos para conversar tu proyecto. Si prefieres, llámanos o escríbenos.</p>
+      <ul class="contact-list">
+        <li><span class="ico"><Icon n="wa" /></span><span><small>Teléfono y WhatsApp</small><a href={`https://wa.me/${empresa.whatsappHref}`} target="_blank" rel="noopener">{empresa.whatsapp}</a></span></li>
+        <li><span class="ico"><Icon n="phone" /></span><span><small>Oficina</small><a href={`tel:${empresa.telefonoHref}`}>{empresa.telefono}</a></span></li>
+        <li><span class="ico"><Icon n="mail" /></span><span><small>Correo</small><a href={`mailto:${empresa.emailVentas}`}>{empresa.emailVentas}</a></span></li>
+      </ul>
+    </div>
+    <form class="form" id="qf" novalidate>
+      <div class="two">
+        <label>Nombre*<input name="nombre" autocomplete="name" required /></label>
+        <label>Teléfono o WhatsApp*<input name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 ..." required /></label>
+      </div>
+      <label>Solución
+        <select name="solucion" id="qsol">{opciones.map((o) => <option selected={o === solucion}>{o}</option>)}</select>
+      </label>
+      <label>Tipo de proyecto y comuna<input name="uso" placeholder="Ej.: oficina de faena en Quilicura" /></label>
+      <label>Mensaje (opcional)<textarea name="mensaje" placeholder={ejemplo}></textarea></label>
+      <button class="btn btn-y" type="submit">Pedir cotización <span class="arr"><Icon n="arrow" /></span></button>
+      <p class="note">Usamos tus datos solo para responder esta consulta.</p>
+      <a class="alt-link" id="qmail" href={`mailto:${empresa.emailVentas}`}>Prefiero enviarlo por correo</a>
+      <p class="ok" id="qok" role="status">Tu mensaje quedó listo en WhatsApp. Si no se abrió, escríbenos al {empresa.whatsapp}.</p>
+    </form>
+  </div>
+  <script is:inline define:vars={{ wa: empresa.whatsappHref, to: empresa.emailVentas }}>
+    {
+      const f = document.getElementById('qf');
+      const q = new URLSearchParams(location.search).get('linea');
+      const map = { sip: 'Paneles SIP', premo: 'Tabiques Premo Primacy', modulos: 'Módulos tipo contenedor' };
+      if (q && map[q]) document.getElementById('qsol').value = map[q];
+      // Si la visita vino de una campaña (UTM o gclid), se agrega al mensaje para saber qué anuncio trajo el contacto.
+      const origenTxt = () => { try { const o = JSON.parse(sessionStorage.getItem('dc_origen') || '{}'); if (!Object.keys(o).length) return ''; return 'Origen: ' + [o.utm_source || (o.gclid ? 'google ads' : ''), o.utm_campaign, o.utm_term].filter(Boolean).join(' / '); } catch (e) { return ''; } };
+      const texto = () => {
+        const d = Object.fromEntries(new FormData(f));
+        return [`Hola, quiero cotizar: ${d.solucion}.`, `Nombre: ${d.nombre}`, `Teléfono: ${d.telefono}`, d.uso && `Proyecto: ${d.uso}`, d.mensaje, origenTxt()].filter(Boolean).join('\n');
+      };
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!f.reportValidity()) return;
+        document.getElementById('qok').style.display = 'block';
+        let origen = {}; try { origen = JSON.parse(sessionStorage.getItem('dc_origen') || '{}'); } catch (err) {}
+        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', solucion: new FormData(f).get('solucion'), canal: 'whatsapp', ...origen });
+        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(texto())}`, '_blank', 'noopener');
+      });
+      document.getElementById('qmail').addEventListener('click', (e) => {
+        if (!f.reportValidity()) { e.preventDefault(); return; }
+        const d = Object.fromEntries(new FormData(f));
+        e.currentTarget.href = `mailto:${to}?subject=${encodeURIComponent('Cotización web: ' + d.solucion)}&body=${encodeURIComponent(texto())}`;
+      });
+    }
+  </script>
+</section>

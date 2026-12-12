@@ -1,0 +1,18 @@
+---
+import { preguntas, empresa } from '../data/site.js';
+const { items = preguntas, titulo = 'Preguntas frecuentes' } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<section class="band paper" id="preguntas">
+  <div class="wrap faq-wrap">
+    <div class="side">
+      <p class="eyebrow">Preguntas</p>
+      <h2 class="h2">{titulo}</h2>
+      <p class="lead">¿Te queda otra duda? Escríbenos por WhatsApp al <a href={`https://wa.me/${empresa.whatsappHref}`} target="_blank" rel="noopener" style="font-weight:700;color:var(--text)">{empresa.whatsapp}</a>.</p>
+    </div>
+    <div class="faq">
+      {items.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { empresa } from '../data/site.js';
+const { titulo = '¿Hablamos de tu proyecto?', texto = 'Cuéntanos el uso y la medida, y te preparamos una cotización.' } = Astro.props;
+---
+<section class="ycta">
+  <div class="wrap">
+    <h2>{titulo}</h2>
+    <p>{texto}</p>
+    <div class="row">
+      <a class="btn btn-ink" href="/#cotizar">Pedir cotización <span class="arr"><Icon n="arrow" /></span></a>
+      <a class="btn btn-ghost" href={`https://wa.me/${empresa.whatsappHref}`} target="_blank" rel="noopener"><Icon n="wa" />{empresa.whatsapp}</a>
+    </div>
+  </div>
+  <svg class="mark" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="#0d0f12" stroke-width="6"><path d="M10 110 100 20l90 90"/><path d="M40 110 100 50l60 60"/><path d="M70 110 100 80l30 30"/></g></svg>
+</section>

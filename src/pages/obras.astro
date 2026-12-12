@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import ObraCard from '../components/ObraCard.astro';
+import Quote from '../components/Quote.astro';
+import { obras, seo } from '../data/site.js';
+const nP = obras.filter((o) => o.linea === 'premo').length;
+const nS = obras.filter((o) => o.linea === 'sip').length;
+---
+<Base title={seo.obras.title} description={seo.obras.description} image="/img/obras/edificio-consistorial-santo-domingo.jpg" crumbs={[['Obras', '/obras/']]}>
+  <section class="ptop ink grid-bg">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Inicio</a> / Obras</p>
+      <p class="eyebrow">Portafolio</p>
+      <h1>Obras de construcción <span class="y">en seco</span>.</h1>
+      <p class="lead">Oficinas, hospitales, edificios públicos, campus y viviendas con tabiques Premo y paneles SIP, desde la Región de Valparaíso hasta La Araucanía.</p>
+      <div class="stats">
+        <div><b>{obras.length}</b><span>obras destacadas</span></div>
+        <div><b>{nP}</b><span>con tabiques Premo</span></div>
+        <div><b>{nS}</b><span>con paneles SIP</span></div>
+        <div><b>{new Date().getFullYear() - 2010}+</b><span>años construyendo en seco</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band paper">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrar obras">
+        <button type="button" data-f="all" aria-pressed="true">Todas ({obras.length})</button>
+        <button type="button" data-f="premo" aria-pressed="false">Tabiques Premo</button>
+        <button type="button" data-f="sip" aria-pressed="false">Paneles SIP</button>
+      </div>
+      <div class="works" id="obras">{obras.map((o) => <ObraCard o={o} />)}</div>
+    </div>
+  </section>
+  <Quote />
+  <script is:inline>
+    {
+      const bs = document.querySelectorAll('.filters button');
+      bs.forEach((b) => b.addEventListener('click', () => {
+        bs.forEach((x) => x.setAttribute('aria-pressed', x === b));
+        document.querySelectorAll('#obras .obra').forEach((c) => {
+          const show = b.dataset.f === 'all' || c.dataset.linea === b.dataset.f;
+          c.hidden = !show;
+        });
+      }));
+    }
+  </script>
+</Base>

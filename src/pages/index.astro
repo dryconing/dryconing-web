@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ObraCard from '../components/ObraCard.astro';
+import Quote from '../components/Quote.astro';
+import Faq from '../components/Faq.astro';
+import Lineas from '../components/Lineas.astro';
+import { empresa, obras, seo, porque, pasos, preguntasInicio, lineasInfo } from '../data/site.js';
+const wa = `https://wa.me/${empresa.whatsappHref}`;
+const destacadas = ['edificio-consistorial-santo-domingo', 'casa-lago-colico', 'abertis', 'instalacion-de-faena', 'hospital-las-higueras'].map((s) => obras.find((o) => o.slug === s)).filter(Boolean);
+const iconos = ['key', 'bolt', 'ruler', 'truck'];
+const [m, s, p] = lineasInfo;
+// Portada en 3 vistas, en el orden que pidió Victorio: Primacy, SIP, containers
+const portadas = [
+  { id: 'premo', tab: 'Tabiques Primacy', para: p.para, eyebrow: 'Tabiques de oficina Premo Primacy', lineas: ['Construcción', 'en seco,', 'sin esperar.'],
+    texto: 'Tabiques de oficina Premo Primacy, vidriados y opacos, con hasta 50 dB de aislación acústica.',
+    boton: 'Ver tabiques Primacy', href: p.href, img: p.img, pos: 'center 35%' },
+  { id: 'sip', tab: 'Paneles SIP', para: s.para, eyebrow: 'Paneles SIP certificados', lineas: ['Muros, cielos', 'y pisos en', 'paneles SIP.'],
+    texto: 'Casas, colegios y oficinas con paneles SIP certificados por IDIEM.',
+    boton: 'Ver paneles SIP', href: s.href, img: s.img },
+  { id: 'modulos', tab: 'Containers', para: m.para, eyebrow: 'Módulos tipo contenedor', lineas: ['Containers', 'listos para', 'usar.'],
+    texto: 'Oficinas, baños y casetas tipo contenedor, nuevos y a tu medida.',
+    boton: 'Ver containers', href: m.href, img: m.img },
+];
+---
+<Base fullTitle={seo.inicio.title} description={seo.inicio.description}>
+  <section class="hero ink grid-bg" aria-roledescription="carrusel" aria-label="Nuestras tres líneas">
+    <div class="wrap hs">
+      <div class="hs-stage">
+      {portadas.map((v, i) => (
+        <div class="slide" id={`portada-${v.id}`} role="tabpanel" aria-labelledby={`tab-${v.id}`} hidden={i > 0}>
+          <div class="txt">
+            <p class="eyebrow">{v.eyebrow}</p>
+            {i === 0
+              ? <h1 class="display">{v.lineas.map((t, j) => <span class={j === v.lineas.length - 1 ? 'ln y' : 'ln'}>{t}</span>)}</h1>
+              : <h2 class="display">{v.lineas.map((t, j) => <span class={j === v.lineas.length - 1 ? 'ln y' : 'ln'}>{t}</span>)}</h2>}
+            <p class="lead">{v.texto}</p>
+            <div class="row">
+              <a class="btn btn-y" href={v.href}>{v.boton} <span class="arr"><Icon n="arrow" /></span></a>
+              <a class="btn btn-ghost" href={wa} target="_blank" rel="noopener"><Icon n="wa" />Cotizar</a>
+            </div>
+          </div>
+          <a class="pic" href={v.href} tabindex="-1" aria-hidden="true"><img src={v.img} alt="" style={v.pos ? `object-position:${v.pos}` : undefined} fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} /></a>
+        </div>
+      ))}
+      </div>
+      <div class="hs-tabs" role="tablist" aria-label="Elige una línea">
+        {portadas.map((v, i) => (
+          <button type="button" role="tab" id={`tab-${v.id}`} aria-controls={`portada-${v.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <i>0{i + 1}</i><b>{v.tab}</b>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    {
+      const tabs = [...document.querySelectorAll('.hs-tabs [role=tab]')];
+      const show = (t, focus) => {
+        tabs.forEach((x) => {
+          const on = x === t, panel = document.getElementById(x.getAttribute('aria-controls'));
+          x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; panel.hidden = !on;
+        });
+        if (focus) t.focus();
+      };
+      const hs = document.querySelector('.hero .hs');
+      if (hs && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        hs.classList.add('auto');
+        tabs.forEach((t, i) => t.addEventListener('animationend', (e) => {
+          if (e.animationName === 'hs-fill' && t.getAttribute('aria-selected') === 'true') show(tabs[(i + 1) % tabs.length]);
+        }));
+        hs.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hs.classList.add('pause'); });
+        hs.addEventListener('focusout', () => hs.classList.remove('pause'));
+      }
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => show(t));
+        t.addEventListener('keydown', (e) => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+        });
+      });
+    }
+  </script>
+
+
+  <Lineas />
+
+  <section class="band ink grid-bg">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="eyebrow">Por qué Dryconing</p><h2 class="h2">Un solo equipo para las tres líneas.</h2></div>
+      </div>
+      <div class="cells four">
+        {porque.map(([t, d], i) => <div class="cell"><span class="num">0{i + 1}</span><span class="ico"><Icon n={iconos[i]} /></span><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="eyebrow">Cómo trabajamos</p><h2 class="h2">De tu requerimiento a la obra, en cuatro pasos.</h2></div>
+      </div>
+      <div class="steps">
+        {pasos.map(([t, d], i) => <div class="step"><b>0{i + 1}</b><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="eyebrow">Obras</p><h2 class="h2">Obras de construcción en seco.</h2></div>
+        <a class="btn btn-ink" href="/obras/">Ver las {obras.length} obras <span class="arr"><Icon n="arrow" /></span></a>
+      </div>
+      <div class="works feat">{destacadas.map((o) => <ObraCard o={o} />)}</div>
+    </div>
+  </section>
+
+
+  <Faq titulo="Preguntas frecuentes" items={preguntasInicio} />
+  <Quote titulo="Cotiza tu proyecto" />
+</Base>

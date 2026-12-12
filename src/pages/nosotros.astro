@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Quote from '../components/Quote.astro';
+import { empresa, equipo, seo } from '../data/site.js';
+const ini = (n) => n.split(' ').slice(0, 2).map((p) => p[0]).join('');
+---
+<Base title={seo.nosotros.title} description={seo.nosotros.description} image="/img/sip/faena.jpg" crumbs={[['Nosotros', '/nosotros/']]}>
+  <section class="ptop ink grid-bg">
+    <div class="wrap split">
+      <div>
+        <p class="crumb"><a href="/">Inicio</a> / Acerca de nosotros</p>
+        <p class="eyebrow">Desde {empresa.desde}</p>
+        <h1>Empresa de construcción <span class="y">en seco</span>.</h1>
+        <p class="lead">Partimos como distribuidores de tabiques españoles Premo para oficinas y sumamos la construcción con paneles SIP. Trabajamos con materiales industrializados: obras más limpias, menos desperdicio y un uso responsable de los recursos.</p>
+        <div class="row"><a class="btn btn-y" href="/obras/">Ver obras <span class="arr"><Icon n="arrow" /></span></a></div>
+      </div>
+      <div class="framed">
+        <img src="/img/sip/faena.jpg" alt="Instalación de faena construida por Dryconing" fetchpriority="high" />
+        <p class="tagline"><small>Fábrica propia</small>{empresa.fabrica.linea1}, {empresa.fabrica.linea2}</p>
+      </div>
+    </div>
+  </section>
+  <section class="band paper">
+    <div class="wrap">
+      <div class="sh"><div><p class="eyebrow">Equipo</p><h2 class="h2">Las personas detrás.</h2></div></div>
+      <div class="team">
+        {equipo.map(([n, c, p]) => <div><i aria-hidden="true">{ini(n)}</i><p style="margin:0"><strong>{n}</strong><span>{c} · {p}</span></p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="band ink grid-bg">
+    <div class="wrap">
+      <div class="sh"><div><p class="eyebrow">Dónde estamos</p><h2 class="h2">Oficina y fábrica.</h2></div></div>
+      <div class="cards">
+        {[[empresa.oficina, empresa.mapa], [empresa.fabrica, empresa.mapaFabrica]].map(([l, m], i) => (
+          <a class="card go-card" href={m} target="_blank" rel="noopener"><span class="num">0{i + 1} · {l.titulo}</span><h3>{l.linea1}</h3><p>{l.linea2}</p><span class="more">Ver en el mapa <Icon n="arrow" /></span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Quote />
+</Base>

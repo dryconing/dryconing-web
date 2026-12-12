@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Quote from '../components/Quote.astro';
+import Faq from '../components/Faq.astro';
+import Lineas from '../components/Lineas.astro';
+import { modulos, seo, preguntasModulos } from '../data/site.js';
+const servicio = { '@context': 'https://schema.org', '@type': 'Service', name: 'Módulos tipo contenedor a medida', serviceType: 'Módulos prefabricados tipo contenedor', provider: { '@type': 'GeneralContractor', name: 'Dryconing' }, areaServed: 'CL', description: seo.modulos.description };
+---
+<Base title={seo.modulos.title} description={seo.modulos.description} image="/img/modulos/hero.jpg" crumbs={[['Módulos tipo contenedor', '/modulos-tipo-contenedor/']]} schema={servicio}>
+  <section class="ptop ink grid-bg">
+    <div class="wrap split">
+      <div>
+        <p class="crumb"><a href="/">Inicio</a> / Módulos tipo contenedor</p>
+        <p class="eyebrow">01 · Módulos tipo contenedor</p>
+        <h1>Módulos tipo contenedor <span class="y">a tu medida</span>.</h1>
+        <p class="lead">Oficinas modulares, baños y camarines, casetas de control de acceso y salas para faena, fabricados nuevos en nuestro taller de La Pintana. Se entregan terminados y listos para usar.</p>
+        <div class="row"><a class="btn btn-y" href="#cotizar">Cotizar un módulo <span class="arr"><Icon n="arrow" /></span></a><a class="btn btn-ghost" href="#usos">Ver usos</a></div>
+      </div>
+      <div class="framed">
+        <img src="/img/modulos/hero.jpg" alt="Módulo tipo contenedor fabricado por Dryconing" fetchpriority="high" />
+        <p class="tagline"><small>Hecho en La Pintana</small>Fabricado desde cero, sin óxido</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Qué es</p>
+        <h2 class="h2">Parece un contenedor. <span class="out">No lo es.</span></h2>
+        <p class="lead">{modulos.intro}</p>
+        <ol class="ol">{modulos.puntos.map((p) => <li>{p}</li>)}</ol>
+      </div>
+      <div class="framed">
+        <img src="/img/modulos/galeria-2.jpg" alt="Módulo tipo contenedor instalado en terreno" loading="lazy" />
+        <p class="tagline"><small>Entrega terminada</small>Luz, enchufes, ventanas y clima</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ink grid-bg">
+    <div class="wrap">
+      <div class="sh"><div><p class="eyebrow">Ventajas</p><h2 class="h2">Seis razones para elegir un módulo Dryconing.</h2></div></div>
+      <div class="cells">
+        {modulos.ventajas.map(([ic, t, d], i) => <div class="cell"><span class="num">0{i + 1}</span><span class="ico"><Icon n={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band dk" id="usos">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="eyebrow">Usos</p><h2 class="h2">Un módulo para cada necesidad.</h2></div>
+        <p class="lead">Oficinas de faena, baños y camarines, control de acceso, salas y comedores, y módulos apilados.</p>
+      </div>
+      <div class="strip" id="strip">
+        {modulos.usos.map(([t, src], i) => <figure class="use"><img src={src} alt={`Módulo tipo contenedor para ${t.toLowerCase()}`} loading="lazy" /><figcaption><i>0{i + 1}</i>{t}</figcaption></figure>)}
+        {modulos.galeria.map(([src, alt]) => <figure class="use"><img src={src} alt={alt} loading="lazy" /><figcaption><i>Galería</i>{alt}</figcaption></figure>)}
+      </div>
+      <div class="strip-ctl">
+        <div class="bar"><i id="sbar"></i></div>
+        <button class="round" type="button" id="sprev" aria-label="Fotos anteriores"><Icon n="prev" /></button>
+        <button class="round" type="button" id="snext" aria-label="Fotos siguientes"><Icon n="next" /></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <div class="sh"><div><p class="eyebrow">Cómo funciona</p><h2 class="h2">De la cotización a la llave, en cuatro pasos.</h2></div></div>
+      <div class="steps">
+        {modulos.pasos.map(([t, d], i) => <div class="step"><b>0{i + 1}</b><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Faq titulo="Preguntas sobre módulos" items={preguntasModulos} />
+  <Quote titulo="Cotiza tu módulo" solucion="Módulos tipo contenedor" ejemplo="Ej.: 2 oficinas de 6 x 2,4 m en Quilicura, para marzo." />
+  <Lineas actual="modulos" eyebrow="Otras líneas" titulo="También construimos." lead="Paneles SIP para edificación y tabiques de oficina Premo Primacy." />
+
+  <script is:inline>
+    {
+      const g = document.getElementById('strip'), bar = document.getElementById('sbar');
+      const step = () => (g.querySelector('figure')?.clientWidth || 300) + 16;
+      const upd = () => { const max = g.scrollWidth - g.clientWidth; const vis = g.clientWidth / g.scrollWidth; bar.style.width = `${Math.max(vis, max ? vis + (1 - vis) * (g.scrollLeft / max) : 1) * 100}%`; };
+      document.getElementById('snext').addEventListener('click', () => g.scrollBy({ left: step(), behavior: 'smooth' }));
+      document.getElementById('sprev').addEventListener('click', () => g.scrollBy({ left: -step(), behavior: 'smooth' }));
+      g.addEventListener('scroll', upd, { passive: true });
+      addEventListener('resize', upd);
+      upd();
+    }
+  </script>
+</Base>

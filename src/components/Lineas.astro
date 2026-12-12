@@ -1,0 +1,29 @@
+---
+// Las tres líneas, siempre en el mismo orden. En las páginas de línea se usa `actual` para mostrar solo las otras dos.
+import Icon from './Icon.astro';
+import { lineasInfo } from '../data/site.js';
+const { actual = '', titulo = '¿Qué necesitas construir?', eyebrow = 'Nuestras tres líneas', lead = '' } = Astro.props;
+const items = lineasInfo.filter((l) => l.id !== actual);
+---
+<section class={`band ${actual ? 'white' : 'paper'}`} id="lineas">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="eyebrow">{eyebrow}</p><h2 class="h2">{titulo}</h2></div>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    <div class="lines">
+      {items.map((l) => (
+        <a class="line" href={l.href}>
+          <span class="n">{l.num}</span>
+          <div class="txt">
+            <p class="para">{l.para}</p>
+            <h3>{l.nombre}</h3>
+            <ul>{l.puntos.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <div class="img"><img src={l.img} alt={l.nombre} loading="lazy" /></div>
+          <span class="go" aria-hidden="true"><Icon n="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

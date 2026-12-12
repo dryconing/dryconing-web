@@ -1,0 +1,9 @@
+---
+// Enlace de descarga: usa el archivo local si ya se migró, si no el del sitio actual.
+import fs from 'node:fs';
+import path from 'node:path';
+const { item, label, kind } = Astro.props;
+const local = item && fs.existsSync(path.join(process.cwd(), 'public', item.file));
+const href = item ? (local ? item.file : item.remote) : '#';
+---
+<a href={href} target="_blank" rel="noopener">{label} <small>{kind}</small></a>
