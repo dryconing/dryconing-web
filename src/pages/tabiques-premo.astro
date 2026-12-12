@@ -37,7 +37,7 @@ const lista = obras.filter((o) => o.linea === 'premo');
       </div>
       <div class="split" style="margin-top:clamp(56px,7vw,100px);align-items:start">
         <div>
-          <h3 style="font-size:30px">Ficha técnica</h3>
+          <h3 style="font-size:var(--t-2xl)">Ficha técnica</h3>
           <dl class="spec">
             {primacy.datos.map(([k, v]) => <><dt>{k}</dt><dd>{v.startsWith('PENDIENTE') ? <span class="pend">Por confirmar</span> : v}</dd></>)}
           </dl>

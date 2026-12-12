@@ -36,7 +36,7 @@ const lista = obras.filter((o) => o.linea === 'sip');
       </div>
       <div class="split" style="margin-top:clamp(56px,7vw,100px);align-items:start">
         <div>
-          <h3 style="font-size:30px">Certificado para obra pública y privada</h3>
+          <h3 style="font-size:var(--t-2xl)">Certificado para obra pública y privada</h3>
           <dl class="spec">{sip.certificaciones.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
         </div>
         <div class="cards">
