@@ -24,9 +24,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Sitio final en el dominio propio dryconing.cl (sin ruta base ni noindex)
-      - run: npm run build
-      - run: echo "dryconing.cl" > dist/CNAME && touch dist/.nojekyll
+      # Por ahora: copia en vortegar.github.io/dryconing-web (con ruta base y noindex).
+      # Cuando el DNS de dryconing.cl apunte a GitHub, cambiar estos pasos por:
+      #   - run: npm run build
+      #   - run: echo "dryconing.cl" > dist/CNAME && touch dist/.nojekyll
+      - run: npm run build:gh
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
