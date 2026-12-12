@@ -21,11 +21,11 @@ export const empresa = {
   gtm: '', // PENDIENTE: ID de Google Tag Manager (GTM-XXXX) para medir campañas SEM y conversiones
 };
 
-// Orden fijo de las tres líneas en todo el sitio: 01 Módulos, 02 SIP, 03 Tabiques.
+// Orden fijo de las tres líneas en todo el sitio: 01 Tabiques, 02 Paneles SIP, 03 Módulos.
 export const nav = [
-  { href: '/modulos-tipo-contenedor/', label: 'Módulos' },
-  { href: '/paneles-sip/', label: 'Paneles SIP' },
   { href: '/tabiques-premo/', label: 'Tabiques' },
+  { href: '/paneles-sip/', label: 'Paneles SIP' },
+  { href: '/modulos-tipo-contenedor/', label: 'Módulos' },
   { href: '/obras/', label: 'Obras' },
   { href: '/nosotros/', label: 'Nosotros' },
 ];
@@ -33,11 +33,11 @@ export const nav = [
 // Para SEM: cada línea tiene su página de aterrizaje y su valor en ?linea= (rellena el formulario).
 export const lineasInfo = [
   {
-    id: 'modulos', num: '01', nombre: 'Módulos tipo contenedor', corto: 'Módulos',
-    href: '/modulos-tipo-contenedor/', img: '/img/modulos/hero.jpg',
-    para: 'Para faenas, accesos y espacios temporales',
-    resumen: 'Oficinas, baños, salas y casetas fabricadas nuevas en La Pintana, con la estética de un contenedor. Se entregan terminadas y se trasladan en camión pluma.',
-    puntos: ['A tu medida', 'Llave en mano', 'Trasladable'],
+    id: 'premo', num: '01', nombre: 'Tabiques', corto: 'Tabiques',
+    href: '/tabiques-premo/', img: '/img/primacy/santo-domingo-2.jpg',
+    para: 'Para oficinas, salud y edificios públicos',
+    resumen: 'Tabiques desmontables vidriados y opacos de 113 mm, con perfiles ocultos y hasta 50 dB (Rw) de aislación acústica. Suministro e instalación.',
+    puntos: ['Hasta 50 dB (Rw)', 'Vidrio sin marcos', 'Desmontable'],
   },
   {
     id: 'sip', num: '02', nombre: 'Paneles SIP', corto: 'Paneles SIP',
@@ -47,11 +47,11 @@ export const lineasInfo = [
     puntos: ['Certificado IDIEM', 'Fuego F-15 a F-60', 'Aislación térmica'],
   },
   {
-    id: 'premo', num: '03', nombre: 'Tabiques', corto: 'Tabiques',
-    href: '/tabiques-premo/', img: '/img/primacy/santo-domingo-2.jpg',
-    para: 'Para oficinas, salud y edificios públicos',
-    resumen: 'Tabiques desmontables vidriados y opacos de 113 mm, con perfiles ocultos y hasta 50 dB (Rw) de aislación acústica. Suministro e instalación.',
-    puntos: ['Hasta 50 dB (Rw)', 'Vidrio sin marcos', 'Desmontable'],
+    id: 'modulos', num: '03', nombre: 'Módulos tipo contenedor', corto: 'Módulos',
+    href: '/modulos-tipo-contenedor/', img: '/img/modulos/hero.jpg',
+    para: 'Para faenas, accesos y espacios temporales',
+    resumen: 'Oficinas, baños, salas y casetas fabricadas nuevas en La Pintana, con la estética de un contenedor. Se entregan terminadas y se trasladan en camión pluma.',
+    puntos: ['A tu medida', 'Llave en mano', 'Trasladable'],
   },
 ];
 
@@ -102,12 +102,14 @@ export const primacy = {
   nombre: 'Tabiques',
   resumen: 'Tabique desmontable para oficinas con perfiles, soleras y zócalos ocultos. Paños de vidrio limpios, sin marcos a la vista, y buena aislación acústica entre recintos.',
   datos: [
+    ['Sistema', 'Tabiques Premo, línea Primacy 113'],
     ['Espesor', '113 mm (también en 90 mm)'],
-    ['Aislación acústica', 'hasta 50 dB (Rw)'],
-    ['Núcleo', 'lana de roca de 75 mm'],
-    ['Vidrio', 'simple o doble, de 3+3 a 8+8 mm'],
-    ['Perfiles', 'aluminio anodizado o lacado'],
-    ['Altura', 'PENDIENTE: confirmar alturas máximas'],
+    ['Aislación acústica', 'hasta 50 dB (Rw) en panel ciego'],
+    ['Aislante', 'lana de roca de 70 mm'],
+    ['Vidrio', 'simple de 5+5 a 8+8 mm o doble de 5+5 a 6+6 mm'],
+    ['Perfiles', 'aluminio extruido con pintura en polvo'],
+    ['Altura', 'hasta 6.000 mm'],
+    ['Norma', 'UNE 41955'],
   ],
   paneles: [
     ['Ciego, vidrio o mixto', 'Combina paneles opacos, decorativos de 19 mm y vidriados en un mismo muro.'],
@@ -115,6 +117,7 @@ export const primacy = {
     ['Persianas entre vidrios', 'Venecianas integradas en el doble vidrio, como opción.'],
     ['Juntas limpias', 'Uniones de vidrio con policarbonato transparente y esquinas a tope.'],
   ],
+  ficha: { file: '/descargas/premo-primacy-113-ficha-tecnica.pdf' },
   catalogo: { file: '/descargas/premo-catalogo-2021.pdf', remote: `${WP}/2025/05/CATALOGO-PREMO-2021.pdf` },
   dwg: { file: '/descargas/premo-primacy-113-90.dwg', remote: `${WP}/2025/05/PRIMACY-113-y-90.dwg` },
   video: 'https://vimeo.com/69685979',
@@ -224,8 +227,8 @@ export const preguntasSip = [
 
 export const preguntasPrimacy = [
   ['¿Qué tabique instalan?', 'Es un tabique desmontable para oficinas, de 113 mm (también en 90 mm), con perfiles, soleras y zócalos ocultos.'],
-  ['¿Cuánto aísla del ruido?', 'Hasta 50 dB (Rw), con núcleo de lana de roca de 75 mm.'],
-  ['¿Qué vidrios admite?', 'Vidrio simple o doble, de 3+3 a 8+8 mm, y persianas venecianas integradas entre vidrios como opción.'],
+  ['¿Cuánto aísla del ruido?', 'Hasta 50 dB (Rw), con lana de roca de 70 mm.'],
+  ['¿Qué vidrios admite?', 'Vidrio simple de 5+5 a 8+8 mm o doble de 5+5 a 6+6 mm, y persianas venecianas integradas entre vidrios como opción.'],
   ['¿Se pueden integrar puertas?', 'Sí. Puertas batientes o correderas, ciegas, de vidrio o mixtas, enrasadas por ambas caras.'],
   ['¿Tienen detalles para arquitectos?', 'Sí. Puedes descargar el catálogo y los detalles DWG del tabique de 113 y 90 mm en esta página.'],
 ];

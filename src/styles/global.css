@@ -298,8 +298,10 @@ p{margin:0 0 1em}
 .ptop .split{align-items:end}
 .crumb{font-family:var(--fd);font-size:var(--t-sm);color:var(--soft);margin-bottom:26px}
 .crumb a{text-decoration:none}.crumb a:hover{color:var(--y)}
-.ptop h1{font-size:var(--t-5xl);overflow-wrap:break-word;font-weight:600;letter-spacing:-.055em;line-height:.92;margin-bottom:26px}
-.ptop .lead{margin-bottom:32px}
+/* Cabecera de páginas interiores: misma lógica tipográfica que la portada */
+.ptop h1{font-size:var(--t-4xl);overflow-wrap:break-word;font-weight:600;letter-spacing:-.05em;line-height:.94;margin-bottom:24px}
+.ptop h1 .ln{display:block}
+.ptop .lead{font-size:var(--t-md);max-width:46ch;margin-bottom:32px}
 .ptop .framed img{aspect-ratio:4/3}
 .ptop .framed.port img{aspect-ratio:4/5}
 
@@ -453,3 +455,9 @@ p{margin:0 0 1em}
   .h2{font-size:var(--t-3xl)}
   .row .btn{flex:1 1 100%;justify-content:center}
 }
+
+/* Foto de cabecera de páginas interiores: mismo desvanecimiento sutil de bordes que la portada */
+.ptop .framed::before{display:none}
+.ptop .framed{background:none}
+.ptop .framed img{border-radius:0;-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,0.06) 4%,rgba(0,0,0,0.2) 8%,rgba(0,0,0,0.42) 12%,rgba(0,0,0,0.66) 16%,rgba(0,0,0,0.86) 20%,rgba(0,0,0,1) 24%,rgba(0,0,0,1) 76%,rgba(0,0,0,0.86) 80%,rgba(0,0,0,0.66) 84%,rgba(0,0,0,0.42) 88%,rgba(0,0,0,0.2) 92%,rgba(0,0,0,0.06) 96%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,0.06) 4%,rgba(0,0,0,0.2) 8%,rgba(0,0,0,0.42) 12%,rgba(0,0,0,0.66) 16%,rgba(0,0,0,0.86) 20%,rgba(0,0,0,1) 24%,rgba(0,0,0,1) 76%,rgba(0,0,0,0.86) 80%,rgba(0,0,0,0.66) 84%,rgba(0,0,0,0.42) 88%,rgba(0,0,0,0.2) 92%,rgba(0,0,0,0.06) 96%,rgba(0,0,0,0) 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,0.06) 4%,rgba(0,0,0,0.2) 8%,rgba(0,0,0,0.42) 12%,rgba(0,0,0,0.66) 16%,rgba(0,0,0,0.86) 20%,rgba(0,0,0,1) 24%,rgba(0,0,0,1) 76%,rgba(0,0,0,0.86) 80%,rgba(0,0,0,0.66) 84%,rgba(0,0,0,0.42) 88%,rgba(0,0,0,0.2) 92%,rgba(0,0,0,0.06) 96%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,0.06) 4%,rgba(0,0,0,0.2) 8%,rgba(0,0,0,0.42) 12%,rgba(0,0,0,0.66) 16%,rgba(0,0,0,0.86) 20%,rgba(0,0,0,1) 24%,rgba(0,0,0,1) 76%,rgba(0,0,0,0.86) 80%,rgba(0,0,0,0.66) 84%,rgba(0,0,0,0.42) 88%,rgba(0,0,0,0.2) 92%,rgba(0,0,0,0.06) 96%,rgba(0,0,0,0) 100%);mask-composite:intersect}
+.ptop .framed .tagline{left:0;bottom:12%}

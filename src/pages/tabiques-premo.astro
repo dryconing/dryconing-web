@@ -15,9 +15,9 @@ const lista = obras.filter((o) => o.linea === 'premo');
     <div class="wrap split">
       <div>
         <p class="crumb"><a href="/">Inicio</a> / Tabiques</p>
-        <p class="eyebrow">03 · Tabiques</p>
-        <h1>Tabiques <span class="y">vidriados</span>, sin marcos.</h1>
-        <p class="lead">{primacy.resumen}</p>
+        <p class="eyebrow">Tabiques</p>
+        <h1><span class="ln">Tabiques</span><span class="ln">vidriados,</span><span class="ln y">sin marcos.</span></h1>
+        <p class="lead">Tabiques Premo de 113 mm, con hasta 50 dB de aislación acústica.</p>
         <div class="row"><a class="btn btn-y" href="#cotizar">Cotizar tabiques <span class="arr"><Icon n="arrow" /></span></a><a class="btn btn-ghost" href="#ficha">Ficha técnica</a></div>
       </div>
       <div class="framed port">
@@ -32,18 +32,20 @@ const lista = obras.filter((o) => o.linea === 'premo');
       <div class="stats">
         <div><b>113 mm</b><span>espesor del muro</span></div>
         <div><b>50 dB</b><span>aislación acústica (Rw)</span></div>
-        <div><b>75 mm</b><span>núcleo de lana de roca</span></div>
+        <div><b>6 m</b><span>altura máxima</span></div>
         <div><b>8+8</b><span>vidrio hasta, en mm</span></div>
       </div>
       <div class="split" style="margin-top:clamp(56px,7vw,100px);align-items:start">
         <div>
           <h3 style="font-size:var(--t-2xl)">Ficha técnica</h3>
+          <p style="margin:8px 0 0;color:var(--muted)">Instalamos tabiques <b>Premo</b> (Espacio Premo, España), versión <b>Primacy</b>.</p>
           <dl class="spec">
             {primacy.datos.map(([k, v]) => <><dt>{k}</dt><dd>{v.startsWith('PENDIENTE') ? <span class="pend">Por confirmar</span> : v}</dd></>)}
           </dl>
           <div class="dl" style="margin-top:28px">
-            <FileLink item={primacy.catalogo} label="Catálogo de tabiques" kind="PDF" />
-            <FileLink item={primacy.dwg} label="Detalles del tabique 113 y 90 mm" kind="DWG" />
+            <FileLink item={primacy.ficha} label="Ficha técnica Premo Primacy 113" kind="PDF" />
+            <FileLink item={primacy.catalogo} label="Catálogo Premo" kind="PDF" />
+            <FileLink item={primacy.dwg} label="Detalles Premo Primacy 113 y 90 mm" kind="DWG" />
             <a href={primacy.video} target="_blank" rel="noopener">Video del sistema <small>VIMEO</small></a>
           </div>
         </div>
