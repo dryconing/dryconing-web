@@ -483,3 +483,43 @@ p{margin:0 0 1em}
 .origami{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
 .origami .lead{margin:16px 0 28px}
 @media (max-width:860px){.origami{grid-template-columns:1fr;gap:32px}}
+
+/* =========================================================
+   Ajustes de auditoría UI (16 dic 2026)
+   ========================================================= */
+/* Contraste: rótulos y textos secundarios ≥ 4.5:1 */
+:root{--muted:#4a4f57;--soft:#b3b9c2}
+
+/* Fotos: sin difuminado de bordes; marco fino, encuadre y leve contraste */
+.framed img,.pimg,.use img,.mosaic img,.line .img img,.tile img,.stack a img,.obra .pic img,.hs .pic img{
+  -webkit-mask-image:none;mask-image:none;filter:contrast(1.06) saturate(1.04)}
+.line .img,.obra .pic,.use,.framed,.mosaic figure{border-radius:12px;overflow:hidden;border:1px solid var(--lined)}
+.hs .pic img{border-radius:16px;border:1px solid var(--line);max-height:min(62vh,620px);object-fit:cover}
+.line .img img[src*="primacy"],.hs .pic img[src*="primacy"]{object-position:42% 50%}
+.line .img img[src*="sip"],.hs .pic img[src*="sip"]{object-position:50% 35%}
+.line .img img[src*="modulos"],.hs .pic img[src*="modulos"]{object-position:35% 55%}
+
+/* Números 01/02/03 sólidos (el contorno se perdía) */
+.line .n{color:var(--muted);-webkit-text-stroke:0}
+.line:hover .n{color:var(--ink)}
+.step b{color:var(--paper2);-webkit-text-stroke:0}
+
+/* Encabezado: más aire para que no tape las pestañas de la portada */
+.hd .bar{background:rgba(255,255,255,.96)}
+.hero .wrap.hs{padding-top:clamp(96px,11vh,128px)}
+
+/* Línea de módulos: se distingue como solución a medida */
+.lines .line:last-child .txt li{border-color:var(--y);background:rgba(245,196,0,.12)}
+
+/* Espaciado vertical consistente (múltiplos de 8) */
+#lineas{padding-bottom:clamp(48px,6vw,80px)}
+
+/* Etiqueta de obra legible sobre cualquier foto */
+.obra .tag{box-shadow:0 1px 0 rgba(0,0,0,.08)}
+
+/* Cifras con ancho fijo */
+.line li,.obra p,.hs-tabs,.step b{font-variant-numeric:tabular-nums}
+
+/* Foco visible y áreas táctiles */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.hs-tabs button,.hd nav a,.ft a{min-height:44px}
